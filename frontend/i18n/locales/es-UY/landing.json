@@ -1,0 +1,48 @@
+{
+  "help": "Ayuda",
+  "openApp": "Ir a iDTC",
+  "projectName": "Intelligent Diseña Tu Curso",
+  "headline": "Diseñá tu curso.",
+  "headlineAccent": "Acompañá su dictado.",
+  "description": "iDTC conecta el programa, la planificación de cada período y lo que ocurre durante el dictado. Trabajá con tu equipo y consultá al asistente con el contexto de tu curso.",
+  "manualAction": "Explorar el manual",
+  "flowTitle": "Recorrido de un curso",
+  "program": {
+    "label": "Programa",
+    "description": "Definí objetivos, contenidos y evaluación."
+  },
+  "planning": {
+    "label": "Planificación",
+    "description": "Organizá el diseño para un período."
+  },
+  "development": {
+    "label": "Desarrollo",
+    "description": "Acompañá una edición y registrá sus cambios."
+  },
+  "manualTitle": "Manual docente",
+  "manualDescription": "Buscá lo que querés hacer o elegí un capítulo para ver sus tareas.",
+  "manualLanguage": "Manual en español",
+  "searchLabel": "Buscar en el manual",
+  "chapters": "Capítulos del manual",
+  "manualOverview": "Resumen",
+  "manualTasks": "Tareas de este capítulo",
+  "manualBack": "Volver a {chapter}",
+  "manualLocation": "Dónde está",
+  "manualLocationCapture": "Ver pantalla de referencia",
+  "manualCapture": "Abrir captura completa",
+  "searchResults": "Resultados de búsqueda",
+  "searchEmpty": "Sin coincidencias para «{query}». Probá con otra palabra.",
+  "about": {
+    "title": "Acerca del proyecto",
+    "origin": "iDTC es un proyecto de grado de Ingeniería en Computación de la Facultad de Ingeniería, Universidad de la República. Continúa Diseña Tu Curso (2023) y ayuda a los equipos docentes a conservar lo que aprenden de una edición a la siguiente.",
+    "purposeTitle": "Del diseño al seguimiento",
+    "purpose": "Cada dictado parte de una planificación. Durante el curso, podés registrar novedades en la bitácora, revisar el diseño y consultar datos importados de EVA/Moodle. El asistente puede ayudarte a revisar actividades y evaluaciones con las fuentes del curso. Las decisiones pedagógicas quedan a cargo del equipo docente.",
+    "manualLink": "Ir al manual docente",
+    "team": "Equipo del proyecto",
+    "authors": "Autores",
+    "supervisor": "Tutora",
+    "coSupervisor": "Cotutora",
+    "teachingExpert": "Usuaria experta"
+  },
+  "projectCredit": "Facultad de Ingeniería · Universidad de la República"
+}

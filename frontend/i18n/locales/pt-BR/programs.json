@@ -1,0 +1,103 @@
+{
+  "programs": {
+    "teacher": {
+      "layout": {
+        "navigation": "Navegação docente",
+        "programs": "Programas",
+        "role": "Docente",
+        "openNavigation": "Abrir navegação",
+        "changePassword": "Alterar senha",
+        "currentPassword": "Senha atual",
+        "newPassword": "Nova senha",
+        "confirmPassword": "Confirmar nova senha",
+        "passwordMismatch": "As senhas não coincidem.",
+        "passwordError": "Não foi possível alterar a senha."
+      },
+      "create": {
+        "draftName": "Programa em rascunho",
+        "warningTitle": "Um rascunho será criado",
+        "warningText": "Ao continuar, será gerado um programa em rascunho para você preencher as informações acadêmicas.",
+        "confirm": "Criar rascunho"
+      },
+      "list": {
+        "eyebrow": "Programas",
+        "title": "Meus programas",
+        "subtitle": "Crie e organize os programas que depois você poderá planejar e executar a partir da Docência.",
+        "newProgram": "Novo programa",
+        "search": "Buscar programa",
+        "filter": "Filtrar por status",
+        "all": "Todos",
+        "active": "Ativo",
+        "archived": "Arquivado",
+        "draft": "Rascunho",
+        "published": "Publicado",
+        "results": "{count} resultado | {count} resultados",
+        "loading": "Carregando programas…",
+        "credits": "{count} crédito | {count} créditos",
+        "creditsLabel": "Créditos",
+        "updatedAt": "Última alteração",
+        "notDefined": "Não definido",
+        "nameFallback": "Programa sem nome",
+        "open": "Abrir",
+        "emptyTitle": "Ainda não há programas",
+        "emptyText": "Crie o primeiro preenchendo o formulário acadêmico.",
+        "previous": "Anterior",
+        "next": "Próximo",
+        "filteredEmptyTitle": "Nenhum programa corresponde aos filtros",
+        "filteredEmptyText": "Tente alterar a pesquisa ou o estado selecionado."
+      },
+      "detail": {
+        "loading": "Carregando programa…",
+        "programEntity": "Programa",
+        "programHelp": "Preencha seus dados e publique-o quando estiver pronto para planejar.",
+        "back": "Programas",
+        "archive": "Arquivar programa",
+        "archiveTitle": "Deseja arquivar este programa?",
+        "archiveText": "{name} não estará mais disponível para novos planejamentos. As informações existentes serão preservadas.",
+        "archiveConfirm": "Arquivar programa",
+        "copy": "Duplicar programa",
+        "copyTitle": "Duplicar este programa",
+        "copyHelp": "“{name}” será criado como um novo rascunho sem modificar o original.",
+        "copyHelpTitle": "O que acontece ao duplicar?",
+        "copyHelpInfo": "Será criada uma cópia como um novo rascunho a partir de {name}, sem modificar o original nem copiar colaboradores.",
+        "copyGeneratedName": "{name} — cópia",
+        "createPlanning": "Criar planejamento",
+        "createPlanningHelpTitle": "O que acontece ao criar um planejamento?",
+        "createPlanningHelpText": "Será criado um novo rascunho de planejamento com base em {name}, sem modificar o programa publicado.",
+        "publish": "Publicar",
+        "tabs": {
+          "program": "Programa",
+          "edit": "Editar programa",
+          "aiSources": "Fontes para o assistente de IA"
+        },
+        "aiSourcesHelpTitle": "Como as fontes são usadas",
+        "aiSourcesHelp": "Materiais como roteiros de exercícios, orientações de avaliação ou o programa vigente podem servir de referência para o assistente no chat deste programa e de seus planejamentos e desenvolvimentos. Para que o assistente possa consultá-los, eles precisam estar disponíveis e habilitados, e você precisa ter acesso ao programa. Se o assistente citar uma fonte, a referência aparece em «Fontes», abaixo da resposta.",
+        "aiSourcesArchived": "O programa está arquivado. Você pode consultar as fontes e alterar se estão habilitadas.",
+        "saveProgram": "Salvar programa",
+        "publishedEditLabel": "Publicado · Editável",
+        "programSaved": "Os dados do programa foram salvos.",
+        "noChanges": "Nenhum dado do programa foi editado.",
+        "saved": "Rascunho salvo.",
+        "publishedSuccess": "O programa foi publicado.",
+        "publishTitle": "Deseja publicar este programa?",
+        "publishHelpTitle": "O que acontece ao publicar?",
+        "archiveHelpTitle": "O que acontece ao arquivar?",
+        "publishedFormUnavailable": "O programa foi publicado. Recarregue para ver o formulário.",
+        "assistantFormHelp": "Você pode tirar dúvidas sobre os campos do formulário com o assistente.",
+        "publishText": "Ele ficará disponível para criação de planejamentos. Depois, apenas os dados habilitados pela instituição poderão ser corrigidos.",
+        "publishConfirm": "Publicar",
+        "cannotPublishTitle": "Ainda não é possível publicar",
+        "cannotPublishText": "Revise estes dados e tente novamente:",
+        "understood": "Entendido",
+        "validation": {
+          "review": "Revise as informações obrigatórias do programa."
+        }
+      },
+      "form": {
+        "showOptions": "Mostrar opções",
+        "useCustomOption": "Usar «{option}»",
+        "chooseListedOption": "Escolha uma opção da lista."
+      }
+    }
+  }
+}

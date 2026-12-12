@@ -1,0 +1,103 @@
+{
+  "programs": {
+    "teacher": {
+      "layout": {
+        "navigation": "Navegación docente",
+        "programs": "Programas",
+        "role": "Docente",
+        "openNavigation": "Abrir navegación",
+        "changePassword": "Cambiar contraseña",
+        "currentPassword": "Contraseña actual",
+        "newPassword": "Nueva contraseña",
+        "confirmPassword": "Confirmar contraseña",
+        "passwordMismatch": "Las contraseñas no coinciden.",
+        "passwordError": "No se pudo cambiar la contraseña."
+      },
+      "create": {
+        "draftName": "Programa borrador",
+        "warningTitle": "Se va a crear un borrador",
+        "warningText": "Al continuar se generará un programa borrador para que completes la información académica.",
+        "confirm": "Crear borrador"
+      },
+      "list": {
+        "eyebrow": "Programas",
+        "title": "Mis programas",
+        "subtitle": "Creá y organizá los programas que después podrás planificar y llevar adelante desde Docencia.",
+        "newProgram": "Nuevo programa",
+        "search": "Buscar programa",
+        "filter": "Filtrar por estado",
+        "all": "Todos",
+        "active": "Activo",
+        "archived": "Archivado",
+        "draft": "Borrador",
+        "published": "Publicado",
+        "results": "{count} resultado | {count} resultados",
+        "loading": "Cargando programas…",
+        "credits": "{count} crédito | {count} créditos",
+        "creditsLabel": "Créditos",
+        "updatedAt": "Último cambio",
+        "notDefined": "Sin definir",
+        "nameFallback": "Programa sin nombre",
+        "open": "Abrir",
+        "emptyTitle": "Todavía no hay programas",
+        "emptyText": "Creá el primero completando el formulario académico.",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "filteredEmptyTitle": "No hay programas que coincidan con los filtros",
+        "filteredEmptyText": "Probá cambiar la búsqueda o el estado seleccionado."
+      },
+      "detail": {
+        "loading": "Cargando programa…",
+        "programEntity": "Programa",
+        "programHelp": "Completá sus datos y publicalo cuando esté listo para planificar.",
+        "back": "Programas",
+        "archive": "Archivar programa",
+        "archiveTitle": "¿Archivar este programa?",
+        "archiveText": "{name} dejará de estar disponible para nuevas planificaciones. La información existente se conservará.",
+        "archiveConfirm": "Archivar programa",
+        "copy": "Duplicar programa",
+        "copyTitle": "Duplicar este programa",
+        "copyHelp": "Se creará “{name}” como un nuevo borrador sin modificar el original.",
+        "copyHelpTitle": "¿Qué pasa al duplicar?",
+        "copyHelpInfo": "Se creará una copia como un nuevo borrador a partir de {name}, sin modificar el original ni copiar colaboradores.",
+        "copyGeneratedName": "{name} — copia",
+        "createPlanning": "Crear planificación",
+        "createPlanningHelpTitle": "¿Qué pasa al crear una planificación?",
+        "createPlanningHelpText": "Se creará un nuevo borrador de planificación tomando como base {name}, sin modificar el programa publicado.",
+        "publish": "Publicar",
+        "tabs": {
+          "program": "Programa",
+          "edit": "Editar programa",
+          "aiSources": "Fuentes para asistente IA"
+        },
+        "aiSourcesHelpTitle": "Cómo se usan las fuentes",
+        "aiSourcesHelp": "Materiales como guías de práctico, pautas de evaluación o el programa vigente pueden servir de referencia para el asistente en el chat de este programa y de sus planificaciones y desarrollos. Para que el asistente pueda consultarlos, deben estar disponibles y habilitados, y tenés que tener acceso al programa. Si cita una fuente, la referencia aparece en «Fuentes» debajo de la respuesta.",
+        "aiSourcesArchived": "El programa está archivado. Podés consultar sus fuentes y cambiar si están habilitadas.",
+        "saveProgram": "Guardar programa",
+        "publishedEditLabel": "Publicado · Editable",
+        "programSaved": "Los datos del programa quedaron guardados.",
+        "noChanges": "No se editaron datos del programa.",
+        "saved": "Borrador guardado.",
+        "publishedSuccess": "El programa quedó publicado.",
+        "publishTitle": "¿Publicar este programa?",
+        "publishHelpTitle": "¿Qué pasa al publicar?",
+        "archiveHelpTitle": "¿Qué pasa al archivar?",
+        "publishedFormUnavailable": "El programa se publicó. Volvé a cargar para ver su formulario.",
+        "assistantFormHelp": "Podés consultar al asistente si tenés dudas sobre los campos del formulario.",
+        "publishText": "Quedará disponible para crear planificaciones. Después sólo podrán corregirse los datos habilitados por la institución.",
+        "publishConfirm": "Publicar",
+        "cannotPublishTitle": "Todavía no se puede publicar",
+        "cannotPublishText": "Revisá estos datos y volvé a intentarlo:",
+        "understood": "Entendido",
+        "validation": {
+          "review": "Revisá la información obligatoria del programa."
+        }
+      },
+      "form": {
+        "showOptions": "Mostrar opciones",
+        "useCustomOption": "Usar «{option}»",
+        "chooseListedOption": "Elegí una opción de la lista."
+      }
+    }
+  }
+}

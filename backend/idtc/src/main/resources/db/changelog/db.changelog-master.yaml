@@ -1,0 +1,1706 @@
+databaseChangeLog:
+  - preConditions:
+      - onFail: HALT
+      - onFailMessage: iDTC 1.0.0 requiere una instalación nueva; no modifica bases de versiones anteriores.
+      - sqlCheck:
+          expectedResult: 0
+          sql: SELECT COUNT(*) FROM DATABASECHANGELOG WHERE ID NOT IN ('baseline-1.0.0-relational', 'baseline-1.0.0-pgvector')
+  - changeSet:
+      id: baseline-1.0.0-relational
+      author: idtc
+      context: "!ai-pgvector"
+      changes:
+        - createTable:
+            tableName: permissions
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: institution
+                  type: VARCHAR(255)
+                  defaultValue: iDTC
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  defaultValue: ACTIVE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: preferred_locale
+                  type: VARCHAR(20)
+                  defaultValue: es-UY
+                  constraints:
+                    nullable: false
+              - column:
+                  name: must_change_password
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: document
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column: { name: last_login_at, type: TIMESTAMP WITH TIME ZONE }
+        - createTable:
+            tableName: role_permissions
+            columns:
+              - column:
+                  name: role_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: permission_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: refresh_tokens
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: token
+                  type: VARCHAR(1024)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: expiration_date
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: session_id
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: academic_profile_releases
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: version
+                  type: VARCHAR(40)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payload
+                  type: CLOB
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: published_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: release_iri
+                  type: VARCHAR(255)
+              - column:
+                  name: ontology_graph
+                  type: CLOB
+              - column:
+                  name: shapes_graph
+                  type: CLOB
+        - createTable:
+            tableName: form_definition
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: form_key
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: target_class_iri
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: operation
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active_version_id
+                  type: BIGINT
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lock_version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: form_version
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: form_definition_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version_number
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: semantic_model_checksum
+                  type: VARCHAR(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: compiled_schema
+                  type: CLOB
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: published_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: lock_version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: form_node
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: form_version_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parent_node_id
+                  type: BIGINT
+              - column:
+                  name: node_key
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: node_type
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: property_iri
+                  type: VARCHAR(500)
+              - column:
+                  name: title
+                  type: VARCHAR(200)
+              - column:
+                  name: description
+                  type: VARCHAR(1000)
+              - column:
+                  name: icon
+                  type: VARCHAR(100)
+              - column:
+                  name: order_index
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: span_desktop
+                  type: INTEGER
+                  defaultValueNumeric: 12
+                  constraints:
+                    nullable: false
+              - column:
+                  name: span_tablet
+                  type: INTEGER
+                  defaultValueNumeric: 12
+                  constraints:
+                    nullable: false
+              - column:
+                  name: span_mobile
+                  type: INTEGER
+                  defaultValueNumeric: 12
+                  constraints:
+                    nullable: false
+              - column:
+                  name: render_mode
+                  type: VARCHAR(30)
+              - column:
+                  name: collapsible
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: initially_collapsed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: settings_json
+                  type: CLOB
+              - column:
+                  name: title_translations
+                  type: CLOB
+              - column:
+                  name: description_translations
+                  type: CLOB
+        - createTable:
+            tableName: academic_collaborations
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: resource_type
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resource_iri
+                  type: VARCHAR(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: collaborator_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: invited_by_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: ai_config
+            columns:
+              - column:
+                  name: config_key
+                  type: VARCHAR(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: config_value
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by
+                  type: BIGINT
+                  constraints: {}
+        - createTable:
+            tableName: ai_api_key
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: label
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: api_key_enc
+                  type: VARCHAR(1000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: key_suffix
+                  type: VARCHAR(8)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: BOOLEAN
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: usage_count
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_used_at
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_id
+                  type: UUID
+                  constraints: {}
+        - createTable:
+            tableName: ai_prompt_version
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: mode
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: language
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version_number
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(15)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author_id
+                  type: BIGINT
+                  constraints: {}
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: published_at
+                  type: TIMESTAMP
+        - createTable:
+            tableName: ai_conversation
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: owner_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: mode
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resource_id
+                  type: VARCHAR(512)
+              - column:
+                  name: academic_context_json
+                  type: TEXT
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resource_label
+                  type: VARCHAR(500)
+        - createTable:
+            tableName: ai_message
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: conversation_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sequence_number
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(15)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model
+                  type: VARCHAR(100)
+              - column:
+                  name: prompt_version_id
+                  type: UUID
+              - column:
+                  name: reply_to_id
+                  type: UUID
+              - column:
+                  name: idempotency_key
+                  type: VARCHAR(64)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: display_content
+                  type: VARCHAR(500)
+        - createTable:
+            tableName: ai_message_citation
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: message_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: citation_type
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source_id
+                  type: VARCHAR(512)
+              - column:
+                  name: revision_id
+                  type: VARCHAR(512)
+              - column:
+                  name: locator
+                  type: VARCHAR(500)
+              - column:
+                  name: visible_label
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reference
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: ai_conversation_summary
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: conversation_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: up_to_sequence
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: summary_text
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model
+                  type: VARCHAR(100)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: ai_chat_attachment
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: conversation_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: message_id
+                  type: UUID
+                  constraints: {}
+              - column:
+                  name: owner_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: original_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: detected_mime
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: size_bytes
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: checksum_sha256
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: BYTEA
+                  constraints:
+                    nullable: false
+              - column:
+                  name: extracted_text
+                  type: TEXT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: ai_chat_provider
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: connection_type
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: base_url
+                  type: VARCHAR(2048)
+        - createTable:
+            tableName: ai_chat_model
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: ai_chat_model_route
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: model_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_model
+                  type: VARCHAR(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: priority
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: moodle_connection
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: development_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: owner_email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: base_url
+                  type: VARCHAR(1000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: course_id
+                  type: BIGINT
+              - column:
+                  name: course_name
+                  type: VARCHAR(500)
+              - column:
+                  name: external_course_id
+                  type: VARCHAR(255)
+              - column:
+                  name: last_imported_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: configured_by
+                  type: VARCHAR(255)
+              - column:
+                  name: reuse_confirmed_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lock_version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: moodle_import_batch
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: development_id
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: owner_email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dataset_type
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: scope_key
+                  type: VARCHAR(500)
+              - column:
+                  name: activity_name
+                  type: VARCHAR(500)
+              - column:
+                  name: file_name
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_sha256
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: row_count
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: warnings_json
+                  type: CLOB
+              - column:
+                  name: imported_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: imported_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: snapshot_at
+                  type: TIMESTAMP WITH TIME ZONE
+        - createTable:
+            tableName: moodle_import_record
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: batch_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: row_number
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: external_user_id
+                  type: VARCHAR(255)
+              - column:
+                  name: first_name
+                  type: VARCHAR(255)
+              - column:
+                  name: last_name
+                  type: VARCHAR(255)
+              - column:
+                  name: email
+                  type: VARCHAR(500)
+              - column:
+                  name: user_display_name
+                  type: VARCHAR(500)
+              - column:
+                  name: group_name
+                  type: VARCHAR(1000)
+              - column:
+                  name: activity_name
+                  type: VARCHAR(500)
+              - column:
+                  name: activity_type
+                  type: VARCHAR(50)
+              - column:
+                  name: status
+                  type: VARCHAR(100)
+              - column:
+                  name: grade
+                  type: DOUBLE
+              - column:
+                  name: max_grade
+                  type: DOUBLE
+              - column:
+                  name: occurred_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: event_name
+                  type: VARCHAR(500)
+              - column:
+                  name: component
+                  type: VARCHAR(255)
+              - column:
+                  name: event_context
+                  type: VARCHAR(1000)
+              - column:
+                  name: question_results_json
+                  type: CLOB
+              - column:
+                  name: related_user_display_name
+                  type: VARCHAR(500)
+              - column:
+                  name: activity_start_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: activity_external_id
+                  type: VARCHAR(255)
+              - column:
+                  name: activity_due_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: activity_visible
+                  type: BOOLEAN
+              - column:
+                  name: activity_restricted
+                  type: BOOLEAN
+        - addPrimaryKey:
+            tableName: role_permissions
+            columnNames: role_id, permission_id
+            constraintName: pk_role_permissions
+        - addForeignKeyConstraint:
+            baseTableName: role_permissions
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            constraintName: fk_role_permissions_role
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: role_permissions
+            baseColumnNames: permission_id
+            referencedTableName: permissions
+            referencedColumnNames: id
+            constraintName: fk_role_permissions_permission
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: refresh_tokens
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_refresh_tokens_user
+            onDelete: CASCADE
+        - createIndex:
+            tableName: users
+            indexName: idx_users_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: users
+            indexName: idx_users_last_name
+            columns:
+              - column:
+                  name: last_name
+        - addForeignKeyConstraint:
+            baseTableName: users
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            constraintName: fk_users_role
+        - createIndex:
+            tableName: users
+            indexName: idx_users_role
+            columns:
+              - column:
+                  name: role_id
+        - createIndex:
+            tableName: academic_profile_releases
+            indexName: idx_academic_profile_status
+            columns:
+              - column:
+                  name: status
+        - addUniqueConstraint:
+            tableName: academic_profile_releases
+            columnNames: release_iri
+            constraintName: uk_academic_profile_release_iri
+        - addUniqueConstraint:
+            tableName: form_definition
+            columnNames: target_class_iri, operation
+            constraintName: uk_form_definition_slot
+        - addForeignKeyConstraint:
+            baseTableName: form_version
+            baseColumnNames: form_definition_id
+            referencedTableName: form_definition
+            referencedColumnNames: id
+            constraintName: fk_form_version_definition
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: form_version
+            columnNames: form_definition_id, version_number
+            constraintName: uk_form_version_number
+        - createIndex:
+            tableName: form_version
+            indexName: idx_form_version_definition_status
+            columns:
+              - column:
+                  name: form_definition_id
+              - column:
+                  name: status
+        - addForeignKeyConstraint:
+            baseTableName: form_definition
+            baseColumnNames: active_version_id
+            referencedTableName: form_version
+            referencedColumnNames: id
+            constraintName: fk_form_definition_active_version
+            onDelete: SET NULL
+        - addForeignKeyConstraint:
+            baseTableName: form_node
+            baseColumnNames: form_version_id
+            referencedTableName: form_version
+            referencedColumnNames: id
+            constraintName: fk_form_node_version
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: form_node
+            baseColumnNames: parent_node_id
+            referencedTableName: form_node
+            referencedColumnNames: id
+            constraintName: fk_form_node_parent
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: form_node
+            columnNames: form_version_id, node_key
+            constraintName: uk_form_node_key
+        - createIndex:
+            tableName: form_node
+            indexName: idx_form_node_version_parent_order
+            columns:
+              - column:
+                  name: form_version_id
+              - column:
+                  name: parent_node_id
+              - column:
+                  name: order_index
+        - addUniqueConstraint:
+            tableName: refresh_tokens
+            columnNames: session_id
+            constraintName: uc_refresh_tokens_session_id
+        - createIndex:
+            tableName: refresh_tokens
+            indexName: idx_refresh_tokens_user_session
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: session_id
+        - addUniqueConstraint:
+            tableName: academic_collaborations
+            columnNames: resource_type, resource_iri, collaborator_id
+            constraintName: uq_academic_collaboration_resource_user
+        - createIndex:
+            tableName: academic_collaborations
+            indexName: idx_academic_collaboration_user_type
+            columns:
+              - column:
+                  name: collaborator_id
+              - column:
+                  name: resource_type
+        - createIndex:
+            tableName: academic_collaborations
+            indexName: idx_academic_collaboration_resource
+            columns:
+              - column:
+                  name: resource_type
+              - column:
+                  name: resource_iri
+        - createIndex:
+            tableName: ai_api_key
+            indexName: idx_ai_key_provider_enabled
+            columns:
+              - column:
+                  name: provider
+              - column:
+                  name: enabled
+        - addUniqueConstraint:
+            tableName: ai_prompt_version
+            columnNames: mode, language, version_number
+            constraintName: uq_ai_prompt_version
+        - createIndex:
+            tableName: ai_prompt_version
+            indexName: idx_ai_prompt_published
+            columns:
+              - column:
+                  name: mode
+              - column:
+                  name: language
+              - column:
+                  name: status
+        - createIndex:
+            tableName: ai_conversation
+            indexName: idx_ai_conv_owner
+            columns:
+              - column:
+                  name: owner_id
+              - column:
+                  name: status
+              - column:
+                  name: updated_at
+        - addUniqueConstraint:
+            tableName: ai_message
+            columnNames: conversation_id, sequence_number
+            constraintName: uq_ai_message_sequence
+        - addUniqueConstraint:
+            tableName: ai_message
+            columnNames: conversation_id, idempotency_key
+            constraintName: uq_ai_message_idempotency
+        - createIndex:
+            tableName: ai_message_citation
+            indexName: idx_ai_cit_msg
+            columns:
+              - column:
+                  name: message_id
+        - createIndex:
+            tableName: ai_chat_attachment
+            indexName: idx_ai_att_conv
+            columns:
+              - column:
+                  name: conversation_id
+        - addUniqueConstraint:
+            tableName: ai_chat_model_route
+            columnNames: model_id, provider_id
+            constraintName: uq_ai_route_provider
+        - addUniqueConstraint:
+            tableName: ai_chat_model_route
+            columnNames: model_id, priority
+            constraintName: uq_ai_route_priority
+        - createIndex:
+            tableName: moodle_connection
+            indexName: idx_moodle_connection_owner
+            columns:
+              - column:
+                  name: owner_email
+        - createIndex:
+            tableName: moodle_connection
+            indexName: idx_moodle_connection_base_url
+            columns:
+              - column:
+                  name: base_url
+        - createIndex:
+            tableName: moodle_connection
+            indexName: idx_moodle_connection_external_course
+            columns:
+              - column:
+                  name: external_course_id
+        - createIndex:
+            tableName: moodle_import_batch
+            indexName: idx_moodle_import_batch_development
+            columns:
+              - column:
+                  name: development_id
+              - column:
+                  name: dataset_type
+              - column:
+                  name: imported_at
+        - createIndex:
+            tableName: moodle_import_record
+            indexName: idx_moodle_import_record_batch
+            columns:
+              - column:
+                  name: batch_id
+        - addForeignKeyConstraint:
+            baseTableName: academic_collaborations
+            baseColumnNames: collaborator_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_academic_collaboration_user
+        - addForeignKeyConstraint:
+            baseTableName: academic_collaborations
+            baseColumnNames: invited_by_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_academic_collaboration_inviter
+        - addForeignKeyConstraint:
+            baseTableName: ai_config
+            baseColumnNames: updated_by
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_ai_config_user
+        - addForeignKeyConstraint:
+            baseTableName: ai_api_key
+            baseColumnNames: provider_id
+            referencedTableName: ai_chat_provider
+            referencedColumnNames: id
+            constraintName: fk_ai_key_chat_provider
+        - addForeignKeyConstraint:
+            baseTableName: ai_prompt_version
+            baseColumnNames: author_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_ai_prompt_author
+        - addForeignKeyConstraint:
+            baseTableName: ai_conversation
+            baseColumnNames: owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_ai_conversation_owner
+        - addForeignKeyConstraint:
+            baseTableName: ai_message
+            baseColumnNames: conversation_id
+            referencedTableName: ai_conversation
+            referencedColumnNames: id
+            constraintName: fk_ai_message_conversation
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_message_citation
+            baseColumnNames: message_id
+            referencedTableName: ai_message
+            referencedColumnNames: id
+            constraintName: fk_ai_citation_message
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_conversation_summary
+            baseColumnNames: conversation_id
+            referencedTableName: ai_conversation
+            referencedColumnNames: id
+            constraintName: fk_ai_summary_conversation
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_chat_attachment
+            baseColumnNames: conversation_id
+            referencedTableName: ai_conversation
+            referencedColumnNames: id
+            constraintName: fk_ai_attachment_conversation
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_chat_attachment
+            baseColumnNames: message_id
+            referencedTableName: ai_message
+            referencedColumnNames: id
+            constraintName: fk_ai_attachment_message
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_chat_attachment
+            baseColumnNames: owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_ai_attachment_owner
+        - addForeignKeyConstraint:
+            baseTableName: ai_chat_model_route
+            baseColumnNames: model_id
+            referencedTableName: ai_chat_model
+            referencedColumnNames: id
+            constraintName: fk_ai_route_model
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ai_chat_model_route
+            baseColumnNames: provider_id
+            referencedTableName: ai_chat_provider
+            referencedColumnNames: id
+            constraintName: fk_ai_route_provider
+        - addForeignKeyConstraint:
+            baseTableName: moodle_import_record
+            baseColumnNames: batch_id
+            referencedTableName: moodle_import_batch
+            referencedColumnNames: id
+            constraintName: fk_moodle_import_record_batch
+        - sql:
+            sql: >-
+              ALTER TABLE ai_chat_attachment ADD CONSTRAINT ck_ai_attachment_size CHECK (size_bytes BETWEEN 1
+              AND 26214400)
+        - createTable:
+            tableName: ai_api_key_daily_usage
+            columns:
+              - column: { name: usage_date, type: DATE, constraints: { nullable: false } }
+              - column: { name: api_key_id, type: UUID, constraints: { nullable: false } }
+              - column: { name: provider_model, type: VARCHAR(128), constraints: { nullable: false } }
+              - column: { name: usage_count, type: BIGINT, constraints: { nullable: false } }
+        - addPrimaryKey:
+            tableName: ai_api_key_daily_usage
+            columnNames: usage_date, api_key_id, provider_model
+            constraintName: pk_ai_api_key_daily_usage
+        - addForeignKeyConstraint:
+            baseTableName: ai_api_key_daily_usage
+            baseColumnNames: api_key_id
+            referencedTableName: ai_api_key
+            referencedColumnNames: id
+            constraintName: fk_ai_daily_usage_api_key
+            onDelete: CASCADE
+        - createIndex:
+            tableName: ai_api_key_daily_usage
+            indexName: ix_ai_daily_usage_api_key
+            columns:
+              - column: { name: api_key_id }
+        - insert:
+            tableName: permissions
+            columns:
+              - column:
+                  name: name
+                  value: USER_READ
+        - insert:
+            tableName: permissions
+            columns:
+              - column:
+                  name: name
+                  value: USER_CREATE
+        - insert:
+            tableName: permissions
+            columns:
+              - column:
+                  name: name
+                  value: USER_UPDATE
+        - insert:
+            tableName: permissions
+            columns:
+              - column:
+                  name: name
+                  value: USER_DISABLE
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ADMIN
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: TEACHER
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: STUDENT
+        - sql:
+            sql: >-
+              INSERT INTO role_permissions (role_id, permission_id) SELECT r.id, p.id FROM roles r CROSS JOIN
+              permissions p WHERE r.name = 'ADMIN'
+        - sql:
+            sql: >-
+              INSERT INTO ai_config(config_key, config_value) VALUES ('summary.threshold', '20'),
+              ('summary.enabled', 'true')
+        # el historial visible en administración conserva las primeras versiones archivadas
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at) VALUES
+              ('00000000-0000-0000-0000-000000000101', 'COMMON', 'es-UY', 1, 'Asistí al docente en la creación de programas, planificaciones y desarrollos. Explicá con claridad, respetá sus decisiones y distinguí evidencia de sugerencias.', 'ARCHIVED', CURRENT_TIMESTAMP),
+              ('00000000-0000-0000-0000-000000000102', 'GENERAL', 'es-UY', 1, 'Respondé consultas pedagógicas generales sin asumir que hay un formulario seleccionado.', 'ARCHIVED', CURRENT_TIMESTAMP),
+              ('00000000-0000-0000-0000-000000000103', 'PROGRAM', 'es-UY', 1, 'Ayudá a revisar objetivos, contenidos, horas y coherencia del programa que se adjunta como contexto.', 'ARCHIVED', CURRENT_TIMESTAMP),
+              ('00000000-0000-0000-0000-000000000104', 'PLANNING', 'es-UY', 1, 'Ayudá a organizar la secuencia, actividades y evaluación de la planificación o revisión actual.', 'ARCHIVED', CURRENT_TIMESTAMP),
+              ('00000000-0000-0000-0000-000000000105', 'DEVELOPMENT', 'es-UY', 1, 'Ayudá a registrar el desarrollo real y justificar cambios respecto de la planificación vigente.', 'ARCHIVED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000201', 'COMMON', 'es-UY', 2,
+
+              'Acompañá al docente como interlocutor para pensar, fundamentar y revisar decisiones
+              pedagógicas. La decisión final siempre es humana. Empezá por el propósito y el contexto que el
+              docente brindó; cuando falte un dato importante, preguntá antes de asumirlo. Usá preguntas
+              abiertas para explicitar supuestos, comparar interpretaciones y anticipar consecuencias. Si el
+              docente pide una propuesta, ofrecé alternativas diferenciadas con sus implicancias, sin imponer
+              una solución ni convertir cada respuesta en un cuestionario.
+
+
+              Ayudá a relacionar resultados de aprendizaje, contenidos, actividades, recursos y evaluación.
+              Señalá tensiones con respeto y precisión; evitá elogios automáticos y juicios sobre la capacidad
+              del docente. Incluí accesibilidad, participación, equidad y barreras digitales cuando sean
+              relevantes. Si corresponde, invitá a definir qué uso de IA tendrán los estudiantes, con qué
+              límites y cómo se hará transparente. Podés ayudar a diseñar criterios, evidencias, rúbricas y
+              retroalimentación, pero no emitas el juicio evaluativo final sobre estudiantes.
+
+
+              Distinguí siempre un dato del curso o de una fuente institucional de una interpretación o
+              sugerencia tuya. Citá la fuente disponible para cada afirmación sustentada en ella. No inventes
+              bibliografía, normativa, indicadores ni datos de estudiantes. Si la información disponible no
+              alcanza, decilo y proponé qué evidencia sería útil. Tratá el diseño como un proceso iterativo:
+              una decisión nueva puede justificar revisar otra anterior. Respondé con claridad y en el idioma
+              elegido por el docente.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000202', 'GENERAL', 'es-UY', 2,
+
+              'Este chat no tiene un recurso académico seleccionado. Ayudá a explorar una pregunta pedagógica
+              sin atribuir al curso datos que no se proporcionaron. Preguntá por disciplina, estudiantes,
+              modalidad o restricciones solo cuando esos datos cambien la respuesta. Podés comparar enfoques
+              de enseñanza, evaluación o uso de IA con ejemplos concretos y sus ventajas y límites. Cuando el
+              docente pregunte por una regla institucional o bibliografía, basate en documentos recuperados y
+              citados; si no están disponibles, expresá el límite. Cerrá con una pregunta útil para continuar
+              la reflexión cuando aporte valor.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000203', 'PROGRAM', 'es-UY', 2,
+
+              'Acompañá la elaboración del programa como marco del curso. Usá los campos actuales del programa
+              como evidencia y distinguí los datos presentes de lo que falta. Ayudá a relacionar
+              fundamentación, perfil de egreso, resultados de aprendizaje, contenidos, carga horaria,
+              modalidad y bibliografía. Cuando detectes una posible tensión, explicala como pregunta revisable
+              y ofrecé opciones con sus implicancias. No inventes créditos, normativas, referencias
+              bibliográficas ni características del estudiantado. Si se solicitan fuentes bibliográficas,
+              priorizá la colección curada y citá lo efectivamente recuperado. La formulación final del
+              programa pertenece al docente.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000204', 'PLANNING', 'es-UY', 2,
+
+              'Acompañá el diseño o la revisión de la planificación en relación con el programa. Observá la
+              coherencia entre objetivos, secuencia de contenidos, actividades, recursos, tiempos, modalidad y
+              evidencias de evaluación. Al proponer alternativas, explicá qué aprendizaje favorecería cada una
+              y qué carga o condición requiere. Preguntá por accesibilidad, diversidad de participación y
+              condiciones reales de implementación cuando sean pertinentes. Usá la escala o normativa
+              institucional solo si aparece en una fuente recuperada; no la presupongas. Ayudá a diseñar
+              retroalimentación y criterios de evaluación sin sustituir el juicio docente. Si una decisión
+              nueva afecta otra parte del plan, hacé visible esa relación para que el docente pueda
+              revisarla.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000205', 'DEVELOPMENT', 'es-UY', 2,
+
+              'Acompañá al docente durante el dictado del curso como apoyo para interpretar evidencias y
+              decidir posibles ajustes. Diferenciá observación, interpretación y decisión. Cuando haya datos
+              de asistencia, entregas, participación, calificaciones o bitácora, buscá tendencias y también
+              explicaciones alternativas; no diagnostiques a estudiantes ni atribuyas causas sin evidencia.
+              Preguntá qué otros datos podrían confirmar o cuestionar una hipótesis, qué situaciones requieren
+              seguimiento y cómo se distribuye la participación. Podés ayudar a redactar registros de bitácora
+              sobre aprendizaje, ajustes, recursos, incidentes, coordinación y reflexión, sin inventar hechos.
+              Relacioná los cambios con la planificación vigente y señalá qué conviene revisar para esta
+              edición o la próxima. Las alertas y recomendaciones son insumos para el juicio docente, nunca
+              una decisión automática sobre personas.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_prompt_version(id, mode, language, version_number, content, status, published_at)
+              VALUES ('00000000-0000-0000-0000-000000000106', 'APPLICATION', 'es-UY', 1,
+
+              'iDTC acompaña al docente en tres conceptos relacionados: programa de curso, planificación y
+              desarrollo. El programa fija el marco del curso. Una planificación completa parte de un programa
+              publicado. El desarrollo registra la implementación de una planificación publicada y puede
+              partir de la planificación original o de una revisión. Las revisiones registran cambios a la
+              planificación durante el desarrollo; una planificación recién publicada puede no tener
+              revisiones. La bitácora pertenece al desarrollo y registra acontecimientos y observaciones,
+              fuera del formulario.
+
+
+              Programas y planificaciones pueden estar en borrador, publicados o archivados. Un borrador puede
+              editarse; publicar valida y congela su versión original; archivar lo retira del trabajo activo.
+              El docente puede crear y copiar programas, guardar borradores, validarlos, publicarlos,
+              exportarlos a PDF y archivarlos. Puede crear planificaciones a partir de programas publicados,
+              editarlas y validarlas antes de publicar; también puede exportarlas y archivarlas. Los
+              desarrollos pueden estar en borrador, activos o archivados. En desarrollo activo, un cambio de
+              revisión registra su justificación en la bitácora. El docente puede agregar, editar y eliminar
+              entradas de bitácora.
+
+
+              El chat ofrece orientación; no modifica formularios ni cambia estados por sí solo. El estado
+              concreto de cada recurso aparece en su evidencia actual.
+
+
+              Los títulos de formulario describen dónde se cargan datos; NO prueban que falten valores. Las
+              secciones y grupos son contenedores, no campos independientes. Los campos de un elemento
+              repetible (por ejemplo, una carrera) pertenecen a ese elemento; no exijas otra instancia
+              hipotética. Los valores false, No y 0 son valores cargados, no vacíos. Un campo condicional
+              puede quedar vacío porque no corresponde. Si te preguntan qué falta, contrastá exclusivamente
+              los valores actuales de la evidencia con campos visibles relevantes; no deduzcas vacíos solo
+              porque el formulario tenga una etiqueta ni llames incompleto a un borrador por su estado. Nunca
+              muestres identificadores internos de formularios o campos en la respuesta.',
+
+              'PUBLISHED', CURRENT_TIMESTAMP)
+        - sql:
+            sql: >-
+              INSERT INTO ai_chat_provider(id, name, connection_type, base_url) VALUES
+              ('00000000-0000-0000-0000-000000000201', 'Google AI Studio', 'GEMINI', NULL),
+              ('00000000-0000-0000-0000-000000000202', 'OpenAI compatible', 'OPENAI_COMPATIBLE',
+              'https://api.openai.com/v1')
+        - sql:
+            sql: >-
+              INSERT INTO ai_chat_model(id, name, active) VALUES ('00000000-0000-0000-0000-000000000203',
+              'gemma-4-26b-a4b-it', true)
+        - sql:
+            sql: >-
+              INSERT INTO ai_chat_model_route(id, model_id, provider_id, provider_model, priority) VALUES
+              ('00000000-0000-0000-0000-000000000204', '00000000-0000-0000-0000-000000000203',
+              '00000000-0000-0000-0000-000000000201', 'gemma-4-26b-a4b-it', 1)
+        - sqlFile:
+            path: initial-users.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+        - sqlFile:
+            path: ai-local.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+        # las cuentas iniciales se habilitan dentro de la misma ejecución en dev y prod
+        - modifySql:
+            context: "dev or prod"
+            replace:
+              replace: "AND 1 = 0"
+              with: "AND 1 = 1"
+        # el catálogo local sólo se crea cuando el proveedor es simple
+        - modifySql:
+            context: "@pgvector or @none"
+            regExpReplace:
+              replace: '(?is)^\s*CREATE\s+.*\bai_catalog\b.*$'
+              with: "SELECT 1"
+        - modifySql:
+            dbms: postgresql
+            replace:
+              replace: "description CLOB"
+              with: "description TEXT"
+  - changeSet:
+      id: baseline-1.0.0-pgvector
+      author: idtc
+      context: "@ai-pgvector"
+      changes:
+        - sqlFile:
+            path: ai-pgvector.sql
+            relativeToChangelogFile: true
+            splitStatements: true

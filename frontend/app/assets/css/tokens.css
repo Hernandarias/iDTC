@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+
+  --panel-translucent: var(--panel-overlay, color-mix(in srgb, var(--panel) 78%, transparent));
+  --danger: #c52d4b;
+  --success: #168451;
+  --warning: #ad6d08;
+  --info: #087f96;
+  --on-brand: #fff;
+  --tooltip-surface: #12141b;
+  --tooltip-text: #fff;
+  --backdrop: color-mix(in srgb, var(--brand-primary-strong) 16%, #08090d);
+  --badge-text: color-mix(in srgb, var(--brand-primary) 60%, black);
+  --shadow-color: #000;
+  --code-surface: color-mix(in srgb, var(--brand-primary-strong) 12%, #161820);
+  --code-text: #dae0ed;
+  --chart-primary: var(--brand-primary);
+  --chart-accent: var(--accent);
+  --chart-warning: #ef9200;
+  --chart-contrast: #eb5f83;
+  --chart-success: #28a56d;
+  --chart-neutral: #7e8c9d;
+  --status-cover-draft-start: #1e40af;
+  --status-cover-draft-end: #0ea5e9;
+  --status-cover-published-start: #9f1239;
+  --status-cover-published-end: #e11d48;
+  --status-cover-archived-start: #334155;
+  --status-cover-archived-end: #64748b;
+  --shadow: 0 14px 36px color-mix(in srgb, var(--shadow-tint, var(--brand-primary)) 8%, transparent);
+  --shadow-strong: 0 28px 90px
+    color-mix(in srgb, var(--shadow-strong-tint, var(--brand-primary-strong)) 20%, transparent);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --danger: #ff718d;
+  --success: #6dd9a0;
+  --warning: #f8c468;
+  --info: #65d5e8;
+  --shadow: 0 14px 36px rgb(0 0 0 / 25%);
+  --shadow-strong: 0 28px 90px rgb(0 0 0 / 48%);
+}

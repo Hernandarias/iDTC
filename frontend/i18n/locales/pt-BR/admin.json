@@ -1,0 +1,204 @@
+{
+  "admin": {
+    "nav": {
+      "users": "Usuários",
+      "academic": "Configurações acadêmicas",
+      "forms": "Formulários",
+      "aiSources": "Documentos do sistema",
+      "aiSettings": "Configuração de IA",
+      "openNavigation": "Abrir navegação de administração"
+    },
+    "academic": {
+      "eyebrow": "Organização acadêmica",
+      "title": "Configuração acadêmica",
+      "description": "Defina as opções que os docentes encontrarão ao elaborar seus programas.",
+      "version": "Edição {version}",
+      "draftPending": "Há alterações não publicadas",
+      "upToDate": "Tudo está publicado",
+      "saveDraft": "Salvar rascunho",
+      "publish": "Publicar alterações",
+      "discard": "Descartar rascunho",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "removeNew": "Remover item não salvo",
+      "stats": {
+        "areas": "áreas",
+        "careers": "cursos",
+        "frameworks": "novos modelos",
+        "fields": "novos campos"
+      },
+      "tabs": {
+        "catalogs": "Áreas e cursos",
+        "frameworks": "Modelos pedagógicos",
+        "fields": "Campos do formulário"
+      },
+      "catalogs": {
+        "guidance": "As opções ativas aparecerão como sugestões. Você pode desativar uma opção sem afetar os programas que já a utilizam.",
+        "customAreas": "Permitir outras áreas",
+        "customSubareas": "Permitir outras subáreas",
+        "customCareers": "Permitir outros cursos",
+        "customHelp": "O docente poderá digitar uma opção que não esteja na lista.",
+        "organization": "Organização do conhecimento",
+        "areasTitle": "Áreas e subáreas",
+        "addArea": "Adicionar área",
+        "addSubarea": "Adicionar subárea",
+        "areaName": "Nome da área",
+        "subareaName": "Nome da subárea",
+        "emptyAreas": "Ainda não há áreas definidas. Os docentes podem continuar digitando-as se a opção estiver habilitada.",
+        "programs": "Oferta acadêmica",
+        "careersTitle": "Cursos",
+        "addCareer": "Adicionar curso",
+        "careerName": "Nome do curso",
+        "emptyCareers": "Ainda não há cursos na lista."
+      },
+      "frameworks": {
+        "guidance": "Combine critérios para criar novas sugestões pedagógicas. Os modelos incluídos originalmente continuam protegidos.",
+        "title": "Modelos adicionais",
+        "description": "Serão recomendados quando as respostas do docente coincidirem com os critérios selecionados.",
+        "add": "Novo modelo",
+        "emptyTitle": "Não há modelos adicionais",
+        "emptyText": "Você pode criar um modelo sem modificar os que já acompanham o iDTC.",
+        "newName": "Novo modelo",
+        "newHelp": "Preencha o nome e os critérios que o representam.",
+        "name": "Nome",
+        "help": "Descrição para o docente",
+        "anyValue": "Desconsiderar"
+      },
+      "fields": {
+        "guidance": "Os novos campos aparecerão na seção institucional do formulário. Os campos originais permanecem inalterados.",
+        "title": "Campos institucionais",
+        "description": "Adicione informações próprias da instituição sem precisar refazer o formulário.",
+        "add": "Novo campo",
+        "emptyTitle": "Não há campos adicionais",
+        "emptyText": "Crie um campo quando precisar coletar informações que não estão incluídas no formulário.",
+        "newName": "Novo campo",
+        "name": "Nome visível",
+        "type": "Tipo de resposta",
+        "help": "Ajuda rápida",
+        "options": "Opções",
+        "optionsPlaceholder": "Uma opção por linha",
+        "optionInputPlaceholder": "Digite uma opção",
+        "optionInputHelp": "Você pode adicionar com o botão, pressionando Enter ou colando várias opções.",
+        "addOption": "Adicionar",
+        "removeOption": "Remover {option}",
+        "optionDuplicate": "Essa opção já foi adicionada.",
+        "preview": "Pré-visualização",
+        "previewBoolean": "Resposta do docente",
+        "required": "Obrigatório ao publicar",
+        "requiredHelp": "O rascunho poderá ser salvo mesmo se estiver vazio.",
+        "multiple": "Permitir múltiplas respostas",
+        "multipleHelp": "O docente poderá escolher ou inserir mais de uma.",
+        "types": {
+          "text": "Texto curto",
+          "textarea": "Texto longo",
+          "select": "Lista de opções",
+          "number": "Número",
+          "boolean": "Sim ou não"
+        }
+      },
+      "publishDialog": {
+        "title": "Publicar esta configuração",
+        "text": "As opções ativas ficarão disponíveis para os docentes. Os programas já publicados não serão alterados."
+      },
+      "discardDialog": {
+        "title": "Descartar alterações",
+        "text": "Você retornará à última configuração publicada."
+      },
+      "leaveDialog": {
+        "title": "Há alterações não salvas",
+        "text": "Se sair agora, você perderá as alterações feitas desde o último salvamento.",
+        "stay": "Continuar editando",
+        "leave": "Sair sem salvar"
+      },
+      "validation": {
+        "incomplete": "Revise os itens marcados antes de salvar."
+      },
+      "messages": {
+        "draftSaved": "Rascunho salvo.",
+        "published": "Configuração publicada.",
+        "discarded": "As alterações foram descartadas."
+      }
+    },
+    "users": {
+      "eyebrow": "Administração",
+      "title": "Usuários e funções",
+      "description": "Gerencie os acessos, funções e status dos usuários do iDTC.",
+      "new": "Novo usuário",
+      "searchField": "Campo de busca",
+      "searchFields": {
+        "FULL_NAME": "Nome e sobrenome",
+        "FIRST_NAME": "Nome",
+        "LAST_NAME": "Sobrenome",
+        "EMAIL": "E-mail",
+        "DOCUMENT": "Documento",
+        "INSTITUTION": "Instituição"
+      },
+      "roleFilter": "Filtrar por função",
+      "statusFilter": "Filtrar por status",
+      "empty": "Nenhum usuário corresponde aos filtros.",
+      "loadError": "Não foi possível carregar a lista de usuários.",
+      "results": "{from}–{to} de {total} usuários",
+      "pageSize": "Por página",
+      "table": {
+        "user": "Usuário",
+        "document": "Documento",
+        "role": "Função",
+        "institution": "Instituição",
+        "status": "Status",
+        "lastLogin": "Último login"
+      },
+      "roles": {
+        "ADMIN": "Administrador",
+        "TEACHER": "Docente",
+        "STUDENT": "Estudante"
+      },
+      "status": {
+        "ACTIVE": "Ativo",
+        "INACTIVE": "Inativo"
+      },
+      "form": {
+        "createTitle": "Novo usuário",
+        "editTitle": "Editar usuário",
+        "firstName": "Nome",
+        "lastName": "Sobrenome",
+        "document": "Documento",
+        "email": "E-mail",
+        "institution": "Instituição",
+        "role": "Função",
+        "status": "Status",
+        "locale": "Idioma preferido",
+        "password": "Senha inicial (opcional)",
+        "passwordHelp": "Deixe em branco para gerar uma senha temporária.",
+        "required": "Preencha os campos obrigatórios."
+      },
+      "disable": "Desativar",
+      "reactivate": "Reativar",
+      "resetPassword": "Redefinir senha",
+      "resetPasswordTitle": "Definir uma nova senha",
+      "resetPasswordDescription": "A senha atual de {name} será invalidada e uma senha temporária será gerada. Esta ação requer confirmação.",
+      "disableTitle": "Desativar usuário",
+      "disableDescription": "{name} não poderá mais acessar o sistema, mas seus dados serão preservados.",
+      "reactivateTitle": "Reativar usuário",
+      "reactivateDescription": "{name} terá seu acesso ao sistema restabelecido.",
+      "temporaryPasswordTitle": "Senha temporária",
+      "temporaryPasswordDescription": "Copie-a agora e entregue ao usuário. Ele poderá alterá-la depois pela sua conta.",
+      "created": "Usuário criado com sucesso.",
+      "updated": "Usuário atualizado com sucesso.",
+      "disabled": "Usuário desativado.",
+      "reactivated": "Usuário reativado.",
+      "passwordReset": "Senha temporária gerada."
+    },
+    "account": {
+      "title": "Conta e preferências",
+      "settings": "Configurações da conta",
+      "changePassword": "Alterar senha",
+      "passwordTitle": "Alterar senha",
+      "passwordDescription": "Escolha uma senha de 6 a 32 caracteres, com pelo menos uma letra e um número.",
+      "currentPassword": "Senha atual",
+      "newPassword": "Nova senha",
+      "confirmPassword": "Confirmar nova senha",
+      "passwordMismatch": "As novas senhas não coincidem.",
+      "passwordChanged": "Senha atualizada com sucesso."
+    }
+  }
+}

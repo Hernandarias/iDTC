@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "SEMANTIC_SUBMISSION_INVALID": "The resource could not be saved because some data is incomplete or invalid.",
+    "FORM_SUBMISSION_REQUIRED": "The form data was not received. Reload the page.",
+    "SEMANTIC_VALIDATION_FAILED": "Some data does not meet the current academic rules.",
+    "SEMANTIC_RELEASE_NOT_FOUND": "There is no active academic configuration available.",
+    "PROGRAM_NOT_FOUND": "Programme not found.",
+    "PROGRAM_ARCHIVED": "An archived programme cannot be changed.",
+    "PROGRAM_COPY_REQUIRES_PUBLISHED_OR_ARCHIVED": "Only a published or archived programme can be duplicated.",
+    "PROGRAM_FIELD_READ_ONLY": "This value is read-only and cannot be changed.",
+    "PROGRAM_STATUS_TRANSITION_INVALID": "That action is not available for the programme's current status.",
+    "PROGRAM_NAME_REQUIRED": "Enter the programme name.",
+    "SUBMISSION_ROOT_ID_INVALID": "The open data no longer matches this resource. Reload the page.",
+    "FORM_DEFINITION_NOT_FOUND": "The configuration for this form could not be found.",
+    "FORM_DEFINITION_INVALID": "The design contains problems that must be fixed before publishing.",
+    "FORM_REQUIRED_NODE_REMOVAL_FORBIDDEN": "Required information already included in the form cannot be removed. You can edit or move it.",
+    "FORM_DRAFT_REQUIRED": "There is no draft to publish.",
+    "FORM_SEMANTIC_MODEL_INCOMPATIBLE": "The data rules have changed. Review the form.",
+    "FORM_VERSION_REQUIRED": "The form version was not provided.",
+    "FORM_VERSION_NOT_FOUND": "The form version is no longer available.",
+    "FORM_VERSION_NOT_ACTIVE": "This form version is no longer active. Reload the page.",
+    "FORM_SLOT_MISMATCH": "The selected form does not match this operation.",
+    "FORM_ACTIVE_VERSION_MISSING": "There is no published form for this operation yet."
+  }
+}

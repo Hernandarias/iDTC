@@ -1,0 +1,73 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix store: <http://example.org/store#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+store:ProductShape a sh:NodeShape ;
+    sh:targetClass store:Product ;
+    sh:property store:ProductNameShape,
+        store:ProductPriceShape,
+        store:ProductCategoryShape,
+        store:ProductComponentsShape,
+        store:ProductCreatedAtShape .
+
+store:ProductNameShape a sh:PropertyShape ;
+    sh:path store:name ;
+    sh:name "Name"@en ;
+    sh:description "The product name."@en ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minLength 2 .
+
+store:ProductPriceShape a sh:PropertyShape ;
+    sh:path store:price ;
+    sh:name "Price"@en ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0 .
+
+store:ProductCategoryShape a sh:PropertyShape ;
+    sh:path store:category ;
+    sh:name "Category"@en ;
+    sh:class store:Category ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+store:ProductComponentsShape a sh:PropertyShape ;
+    sh:path store:components ;
+    sh:name "Components"@en ;
+    sh:class store:ProductComponent ;
+    sh:node store:ProductComponentShape ;
+    sh:minCount 1 ;
+    sh:maxCount 3 .
+
+store:ProductCreatedAtShape a sh:PropertyShape ;
+    sh:path store:createdAt ;
+    sh:name "Created at"@en ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+store:ProductComponentShape a sh:NodeShape ;
+    sh:targetClass store:ProductComponent ;
+    sh:property store:ProductComponentNameShape .
+
+store:ProductComponentNameShape a sh:PropertyShape ;
+    sh:path store:name ;
+    sh:name "Component name"@en ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+store:CategoryShape a sh:NodeShape ;
+    sh:targetClass store:Category ;
+    sh:property store:CategoryNameShape .
+
+store:CategoryNameShape a sh:PropertyShape ;
+    sh:path store:name ;
+    sh:name "Category name"@en ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .

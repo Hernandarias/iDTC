@@ -1,0 +1,228 @@
+spring:
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      "[mail.smtp.auth]": ${MAIL_SMTP_AUTH:true}
+      "[mail.smtp.starttls.enable]": ${MAIL_STARTTLS_ENABLED:true}
+      "[mail.smtp.starttls.required]": ${MAIL_STARTTLS_ENABLED:true}
+      "[mail.smtp.ssl.enable]": ${MAIL_SSL_ENABLED:false}
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 10000
+      "[mail.smtp.writetimeout]": 10000
+  config:
+    import: optional:file:.env[.properties]
+  servlet:
+    multipart:
+      max-file-size: ${AI_MAX_ARTIFACT_BYTES:104857600}
+      max-request-size: ${AI_MAX_REQUEST_BYTES:110100480}
+  application:
+    name: backend
+  mvc:
+    servlet:
+      path: /api/v1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: "${LIQUIBASE_CONTEXTS:dev},${app.ai.vector.provider}"
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  ai:
+    model:
+      chat: none
+      embedding: ${AI_EMBEDDING_PROVIDER:none}
+    chat:
+      client:
+        tool-calling:
+          enabled: false
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        model: ${AI_CHAT_MODEL:gpt-5-mini}
+        store: ${AI_CHAT_STORE:}
+      embedding:
+        model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+        dimensions: ${AI_EMBEDDING_DIMENSIONS:1536}
+
+management:
+  health:
+    mail:
+      enabled: false
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: 3600000 # Una hora.
+  refresh-expiration: 604800000 # Siete días.
+
+ontology-formmaker:
+  semantic:
+    ontology: ${IDTC_SEMANTIC_ONTOLOGY:classpath:semantic/base/curso-dictado.owl}
+    shapes: ${IDTC_SEMANTIC_SHAPES:classpath:semantic/base/curso-dictado-shapes.ttl}
+    release: ${IDTC_SEMANTIC_RELEASE:2.0.0}
+    default-display-property-iri: urn:idtc:ontology:curso-dictado#nombre
+    root-class-iris:
+      - urn:idtc:ontology:curso-dictado#Programa
+      - urn:idtc:ontology:curso-dictado#Planificacion
+      - urn:idtc:ontology:curso-dictado#RevisionPlanificacion
+    owned-property-iris:
+      - urn:idtc:ontology:curso-dictado#conFormaAprobacion
+      - urn:idtc:ontology:curso-dictado#contieneModulo
+      - urn:idtc:ontology:curso-dictado#programaTieneContenido
+      - urn:idtc:ontology:curso-dictado#programaTieneMarcoPedagogico
+      - urn:idtc:ontology:curso-dictado#programaTieneObjetivo
+      - urn:idtc:ontology:curso-dictado#programaTieneRecurso
+      - urn:idtc:ontology:curso-dictado#planificacionTieneContenido
+      - urn:idtc:ontology:curso-dictado#planificacionTieneMarcoPedagogico
+      - urn:idtc:ontology:curso-dictado#planificacionTieneObjetivo
+      - urn:idtc:ontology:curso-dictado#planificacionTieneRecurso
+      - urn:idtc:ontology:curso-dictado#revisionTieneContenido
+      - urn:idtc:ontology:curso-dictado#revisionTieneMarcoPedagogico
+      - urn:idtc:ontology:curso-dictado#revisionTieneObjetivo
+      - urn:idtc:ontology:curso-dictado#revisionTieneRecurso
+      - urn:idtc:ontology:curso-dictado#seAsociaACarrera
+      - urn:idtc:ontology:curso-dictado#tieneAreaDeConocimiento
+      - urn:idtc:ontology:curso-dictado#tieneEquipoDocente
+      - urn:idtc:ontology:curso-dictado#tieneEspacioFisicoDisponible
+      - urn:idtc:ontology:curso-dictado#tieneIntegrante
+      - urn:idtc:ontology:curso-dictado#tieneCaracterizacionPedagogica
+      - urn:idtc:ontology:curso-dictado#tieneEvaluacion
+      - urn:idtc:ontology:curso-dictado#tieneUsoDeHerramienta
+      - urn:idtc:ontology:curso-dictado#tieneUnidad
+    reference-property-iris:
+      - urn:idtc:ontology:curso-dictado#abordaContenido
+      - urn:idtc:ontology:curso-dictado#conModalidadEnseñanza
+      - urn:idtc:ontology:curso-dictado#conModalidadModulo
+      - urn:idtc:ontology:curso-dictado#conModalidadPlanificacion
+      - urn:idtc:ontology:curso-dictado#planificaPrograma
+      - urn:idtc:ontology:curso-dictado#seAsocia
+      - urn:idtc:ontology:curso-dictado#tieneEquipamiento
+      - urn:idtc:ontology:curso-dictado#tieneMetodologiaEnseñanza
+      - urn:idtc:ontology:curso-dictado#tienePlataformaDigitalDisponible
+      - urn:idtc:ontology:curso-dictado#tienePlataformaPrincipal
+      - urn:idtc:ontology:curso-dictado#usaRecurso
+      - urn:idtc:ontology:curso-dictado#utilizaEspacioFisico
+      - urn:idtc:ontology:curso-dictado#utilizaHerramienta
+      - urn:idtc:ontology:curso-dictado#utilizaPlataformaDigital
+    aggregate-property-iris:
+      - urn:idtc:ontology:curso-dictado#abordaContenido
+      - urn:idtc:ontology:curso-dictado#seAsocia
+      - urn:idtc:ontology:curso-dictado#tienePlataformaPrincipal
+      - urn:idtc:ontology:curso-dictado#usaRecurso
+      - urn:idtc:ontology:curso-dictado#utilizaEspacioFisico
+      - urn:idtc:ontology:curso-dictado#utilizaPlataformaDigital
+    system-managed-property-iris:
+      - urn:idtc:ontology:curso-dictado#fechaModificacion
+      - urn:idtc:ontology:curso-dictado#planificaPrograma
+      - urn:idtc:ontology:curso-dictado#tieneRevision
+      - urn:idtc:ontology:curso-dictado#perteneceAPlanificacion
+      - urn:idtc:ontology:curso-dictado#originadaPorDesarrollo
+      - urn:idtc:ontology:curso-dictado#derivaDeRevision
+      - urn:idtc:ontology:curso-dictado#numeroRevision
+      - urn:idtc:ontology:curso-dictado#fechaRevision
+      - urn:idtc:ontology:curso-dictado#autorRevision
+      - urn:idtc:ontology:curso-dictado#justificacionCambio
+      - urn:idtc:ontology:curso-dictado#desarrollaPlanificacion
+      - urn:idtc:ontology:curso-dictado#revisionPlanificacionInicial
+      - urn:idtc:ontology:curso-dictado#usaRevisionPlanificacion
+
+app:
+  moodle:
+    backup:
+      max-bytes: ${MOODLE_MAX_BACKUP_BYTES:524288000}
+      use-legacy-reader: ${MOODLE_BACKUP_USE_LEGACY_READER:0}
+  contact:
+    recipient: ${CONTACT_RECIPIENT:}
+    from: ${CONTACT_FROM:${MAIL_USERNAME:}}
+  integrations:
+    zotero:
+      enabled: ${ZOTERO_ENABLED:false}
+      client-key: ${ZOTERO_CLIENT_KEY:}
+      client-secret: ${ZOTERO_CLIENT_SECRET:}
+      callback-url: ${ZOTERO_CALLBACK_URL:}
+  ai:
+    enabled: ${AI_ENABLED:true}
+    catalog:
+      max-artifact-bytes: ${AI_MAX_ARTIFACT_BYTES:104857600}
+    assistant:
+      max-message-characters: ${AI_ASSISTANT_MAX_MESSAGE_CHARACTERS:200000}
+      knowledge-policy: ${AI_ASSISTANT_KNOWLEDGE_POLICY:HYBRID}
+    retrieval:
+      top-k: ${AI_RETRIEVAL_TOP_K:8}
+      similarity-threshold: ${AI_RETRIEVAL_SIMILARITY_THRESHOLD:0.35}
+      max-context-characters: ${AI_RETRIEVAL_MAX_CONTEXT_CHARACTERS:200000}
+    ingestion:
+      poll-delay-ms: ${AI_INGESTION_POLL_DELAY_MS:5000}
+      concurrency: ${AI_INGESTION_CONCURRENCY:1}
+      lease-seconds: ${AI_INGESTION_LEASE_SECONDS:900}
+      retry-delay-seconds: ${AI_INGESTION_RETRY_DELAY_SECONDS:60}
+      max-attempts: ${AI_INGESTION_MAX_ATTEMPTS:3}
+      max-pages: ${AI_INGESTION_MAX_PAGES:300}
+      max-characters: ${AI_INGESTION_MAX_CHARACTERS:2000000}
+      max-chunks: ${AI_INGESTION_MAX_CHUNKS:20000}
+      chunk-size: ${AI_INGESTION_CHUNK_SIZE:800}
+      min-chunk-size-chars: ${AI_INGESTION_MIN_CHUNK_SIZE_CHARS:350}
+      min-chunk-length-to-embed: ${AI_INGESTION_MIN_CHUNK_LENGTH_TO_EMBED:10}
+      max-zip-entries: ${AI_INGESTION_MAX_ZIP_ENTRIES:100000}
+      max-expanded-bytes: ${AI_INGESTION_MAX_EXPANDED_BYTES:1048576000}
+    embedding:
+      provider: ${AI_EMBEDDING_PROVIDER:onnx}
+      model: ${AI_EMBEDDING_MODEL:intfloat/multilingual-e5-small}
+      dimensions: ${AI_EMBEDDING_DIMENSIONS:384}
+      onnx:
+        model-uri: ${AI_ONNX_MODEL_URI:https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model_O4.onnx}
+        tokenizer-uri: ${AI_ONNX_TOKENIZER_URI:https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/tokenizer.json}
+        cache-directory: ${AI_ONNX_CACHE_DIRECTORY:./data/onnx-cache}
+    gemini:
+      native-base-url: ${GEMINI_NATIVE_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+      api-key: ${GEMINI_API_KEY:}
+    openai-compatible:
+      api-key: ${AI_OPENAI_COMPATIBLE_API_KEY:}
+    keys:
+      encryption-key: ${AI_KEY_ENCRYPTION_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    vector:
+      provider: ${AI_VECTOR_PROVIDER:simple}
+      index-path: ${AI_VECTOR_INDEX_PATH:./data/ai-vectors.json}
+      url: ${AI_VECTOR_URL:}
+      username: ${AI_VECTOR_USER:}
+      password: ${AI_VECTOR_PASSWORD:}
+      schema: ${AI_VECTOR_SCHEMA:ai_vector}
+      table: ${AI_VECTOR_TABLE:vector_store_384}
+      connection-timeout-ms: ${AI_VECTOR_CONNECTION_TIMEOUT_MS:3000}
+  relational:
+    fallback-enabled: ${RELATIONAL_FALLBACK_ENABLED:true}
+    primary:
+      url: ${POSTGRES_URL:}
+      username: ${POSTGRES_USER:postgres}
+      password: ${POSTGRES_PASSWORD:}
+    fallback:
+      url: ${RELATIONAL_FALLBACK_URL:jdbc:h2:file:./data/h2/idtc;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+      username: sa
+      password: password
+    connection-timeout-ms: ${DB_CONNECTION_TIMEOUT_MS:2000}
+  features:
+    institutional-frameworks: ${FEATURE_INSTITUTIONAL_FRAMEWORKS:false}
+  security:
+    cookie-secure: ${COOKIE_SECURE:false}
+    allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  semantic:
+    ontology: ${IDTC_SEMANTIC_ONTOLOGY:classpath:semantic/base/curso-dictado.owl}
+    shapes: ${IDTC_SEMANTIC_SHAPES:classpath:semantic/base/curso-dictado-shapes.ttl}
+    release: ${IDTC_SEMANTIC_RELEASE:2.0.0}
+    repository: ${RDF_STORE_PATH:./data/rdf/repositories/academic}
+    volatile-storage: ${RDF_STORE_VOLATILE:false}
+    fallback-enabled: ${RDF_STORE_FALLBACK_ENABLED:true}
+    server:
+      enabled: ${RDF4J_SERVER_ENABLED:false}
+      repository-url: ${RDF4J_SERVER_REPOSITORY:http://127.0.0.1:8082/rdf4j-server/repositories/idtc-academic}
+      username: ${RDF4J_SERVER_USERNAME:}
+      password: ${RDF4J_SERVER_PASSWORD:}

@@ -1,0 +1,1523 @@
+{
+  "formKey": "planning",
+  "name": "Planificación completa",
+  "targetClassIri": "urn:idtc:ontology:curso-dictado#Planificacion",
+  "operation": "CREATE",
+  "nodes": [
+    {
+      "key": "planning-general-tab",
+      "type": "TAB",
+      "title": "Información general",
+      "titleTranslations": {
+        "es": "Información general",
+        "en": "General information",
+        "pt": "Informações gerais"
+      },
+      "icon": "event_note",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-name",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+          "title": "Nombre",
+          "titleTranslations": {
+            "es": "Nombre",
+            "en": "Name",
+            "pt": "Nome"
+          },
+          "description": "Nombre con el que vas a reconocer esta planificación.",
+          "descriptionTranslations": {
+            "es": "Nombre con el que vas a reconocer esta planificación.",
+            "en": "Name used to identify this planning.",
+            "pt": "Nome pelo qual você identificará este planejamento."
+          },
+          "layout": {
+            "desktop": 12,
+            "tablet": 12,
+            "mobile": 12
+          },
+          "children": []
+        },
+        {
+          "key": "planning-year",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#anio",
+          "title": "Año académico",
+          "titleTranslations": {
+            "es": "Año académico",
+            "en": "Academic year",
+            "pt": "Ano acadêmico"
+          },
+          "defaultExpression": {
+            "kind": "CURRENT_YEAR"
+          },
+          "layout": {
+            "desktop": 6,
+            "tablet": 6,
+            "mobile": 12
+          },
+          "children": []
+        },
+        {
+          "key": "planning-period",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#periodo",
+          "title": "Período académico",
+          "titleTranslations": {
+            "es": "Período académico",
+            "en": "Academic period",
+            "pt": "Período acadêmico"
+          },
+          "layout": {
+            "desktop": 6,
+            "tablet": 6,
+            "mobile": 12
+          },
+          "children": []
+        },
+        {
+          "key": "planning-program",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#planificaPrograma",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "managedBySystem": true,
+          "readOnly": true,
+          "hiddenWhenManaged": true,
+          "title": "Programa",
+          "titleTranslations": {
+            "es": "Programa",
+            "en": "Programme",
+            "pt": "Programa"
+          },
+          "description": "El programa queda fijado al crear la planificación.",
+          "descriptionTranslations": {
+            "es": "El programa queda fijado al crear la planificación.",
+            "en": "The programme is fixed when the planning is created.",
+            "pt": "O programa fica definido ao criar o planejamento."
+          },
+          "layout": {
+            "desktop": 12,
+            "tablet": 12,
+            "mobile": 12
+          },
+          "itemLabel": "Programa",
+          "itemLabelTranslations": {
+            "es": "Programa",
+            "en": "Programme",
+            "pt": "Programa"
+          },
+          "children": []
+        },
+        {
+          "key": "planning-modality",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#conModalidadPlanificacion",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "title": "Modalidad",
+          "titleTranslations": {
+            "es": "Modalidad",
+            "en": "Modality",
+            "pt": "Modalidade"
+          },
+          "description": "Modalidad prevista para la planificación.",
+          "descriptionTranslations": {
+            "es": "Modalidad prevista para la planificación.",
+            "en": "Modality planned for this planning.",
+            "pt": "Modalidade prevista para o planejamento."
+          },
+          "children": [],
+          "itemLabel": "Modalidad",
+          "itemLabelTranslations": {
+            "es": "Modalidad",
+            "en": "planning modality",
+            "pt": "Modalidade"
+          }
+        },
+        {
+          "key": "planning-start",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#fechaInicio",
+          "title": "Fecha de inicio",
+          "titleTranslations": {
+            "es": "Fecha de inicio",
+            "en": "Start date",
+            "pt": "Data de início"
+          },
+          "children": [],
+          "defaultValue": null,
+          "defaultExpression": {
+            "kind": "CURRENT_DATETIME"
+          }
+        },
+        {
+          "key": "planning-end",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#fechaFin",
+          "title": "Fecha de fin",
+          "titleTranslations": {
+            "es": "Fecha de fin",
+            "en": "End date",
+            "pt": "Data de término"
+          },
+          "children": [],
+          "defaultValue": null,
+          "defaultExpression": {
+            "kind": "DATE_OPERATION",
+            "dateSource": "FIELD",
+            "sourcePropertyIri": "urn:idtc:ontology:curso-dictado#fechaInicio",
+            "operator": "ADD",
+            "dateUnit": "MONTHS",
+            "amountMode": "FIXED",
+            "amountValue": 6
+          }
+        },
+        {
+          "key": "planning-notes",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#observacionesIniciales",
+          "title": "Observaciones iniciales",
+          "titleTranslations": {
+            "es": "Observaciones iniciales",
+            "en": "Initial notes",
+            "pt": "Observações iniciais"
+          },
+          "description": "Anotá cualquier consideración útil para preparar la enseñanza.",
+          "descriptionTranslations": {
+            "es": "Anotá cualquier consideración útil para preparar la enseñanza.",
+            "en": "Add any useful consideration for preparing the teaching period.",
+            "pt": "Anote qualquer consideração útil para a preparação do ensino."
+          },
+          "children": []
+        },
+        {
+          "key": "planning-students",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#numeroEstudiantes",
+          "title": "Número de estudiantes",
+          "titleTranslations": {
+            "es": "Número de estudiantes",
+            "en": "Student count",
+            "pt": "Número de estudantes"
+          },
+          "children": []
+        }
+      ],
+      "description": "Fechas, modalidad y contexto general de la planificación.",
+      "descriptionTranslations": {
+        "es": "Fechas, modalidad y contexto general de la planificación.",
+        "en": "Dates, modality and general planning context.",
+        "pt": "Datas, modalidade e contexto geral do planejamento."
+      }
+    },
+    {
+      "key": "planning-team-tab",
+      "type": "TAB",
+      "title": "Equipo y metodología",
+      "titleTranslations": {
+        "es": "Equipo y metodología",
+        "en": "Team and methodology",
+        "pt": "Equipe e metodologia"
+      },
+      "icon": "groups",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-methodology",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tieneMetodologiaEnseñanza",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "title": "Metodología de enseñanza",
+          "titleTranslations": {
+            "es": "Metodología de enseñanza",
+            "en": "Teaching methodology",
+            "pt": "Metodologia de ensino"
+          },
+          "children": [],
+          "itemLabel": "Metodología de enseñanza",
+          "itemLabelTranslations": {
+            "es": "Metodología de enseñanza",
+            "en": "Teaching methodology",
+            "pt": "Metodologia de ensino"
+          }
+        },
+        {
+          "key": "planning-team",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEquipoDocente",
+          "ownership": "OWNED",
+          "renderMode": "Inline",
+          "title": "Equipo docente",
+          "titleTranslations": {
+            "es": "Equipo docente",
+            "en": "Teaching team",
+            "pt": "Equipe docente"
+          },
+          "children": [
+            {
+              "key": "planning-team-members",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneIntegrante",
+              "ownership": "OWNED",
+              "renderMode": "Cards",
+              "title": "Integrantes",
+              "titleTranslations": {
+                "es": "Integrantes",
+                "en": "Members",
+                "pt": "Integrantes"
+              },
+              "children": [
+                {
+                  "key": "planning-member-name",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+                  "title": "Nombre",
+                  "titleTranslations": {
+                    "es": "Nombre",
+                    "en": "Name",
+                    "pt": "Nome"
+                  },
+                  "children": []
+                },
+                {
+                  "key": "planning-member-grade",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#grado",
+                  "title": "Grado",
+                  "titleTranslations": {
+                    "es": "Grado",
+                    "en": "Grade",
+                    "pt": "Grau"
+                  },
+                  "children": []
+                }
+              ],
+              "itemLabel": "Integrante",
+              "itemLabelTranslations": {
+                "es": "Integrante",
+                "en": "Team member",
+                "pt": "Integrante"
+              }
+            }
+          ],
+          "itemLabel": "Equipo docente",
+          "itemLabelTranslations": {
+            "es": "Equipo docente",
+            "en": "Teaching team",
+            "pt": "Equipe docente"
+          }
+        }
+      ]
+    },
+    {
+      "key": "planning-objectives-tab",
+      "type": "TAB",
+      "title": "Objetivos",
+      "titleTranslations": {
+        "es": "Objetivos",
+        "en": "Objectives",
+        "pt": "Objetivos"
+      },
+      "icon": "target",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-objective",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#planificacionTieneObjetivo",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "children": [
+            {
+              "key": "planning-objective-description",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#descripcion",
+              "titleTranslations": {
+                "es": "Descripción del objetivo",
+                "en": "Objective description",
+                "pt": "Descrição do objetivo"
+              },
+              "title": "Descripción del objetivo",
+              "descriptionTranslations": {
+                "es": "Describe el resultado formativo que se busca alcanzar.",
+                "en": "Describe the intended learning outcome.",
+                "pt": "Descreva o resultado formativo que se busca alcançar."
+              },
+              "children": [],
+              "description": "Describe el resultado formativo que se busca alcanzar."
+            },
+            {
+              "key": "planning-system-objective-modified-at",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaModificacion",
+              "managedBySystem": true,
+              "systemExpression": {
+                "kind": "CURRENT_DATETIME"
+              },
+              "readOnly": true,
+              "hiddenWhenManaged": true,
+              "children": [],
+              "titleTranslations": {
+                "es": "Última actualización",
+                "en": "Last updated",
+                "pt": "Última atualização"
+              },
+              "descriptionTranslations": {
+                "es": "Fecha actualizada automáticamente por la aplicación.",
+                "en": "Date updated automatically by the application.",
+                "pt": "Data atualizada automaticamente pela aplicação."
+              },
+              "title": "Última actualización",
+              "description": "Fecha actualizada automáticamente por la aplicación."
+            }
+          ],
+          "titleTranslations": {
+            "es": "Objetivo de la planificación",
+            "en": "planning objective",
+            "pt": "Objetivo do planejamento"
+          },
+          "title": "Objetivo de la planificación",
+          "descriptionTranslations": {
+            "es": "Definí el resultado formativo principal de la planificación.",
+            "en": "Define the main learning outcome for this planning.",
+            "pt": "Defina o resultado formativo principal do planejamento."
+          },
+          "description": "Definí el resultado formativo principal de la planificación.",
+          "itemLabel": "Objetivo",
+          "itemLabelTranslations": {
+            "es": "Objetivo",
+            "en": "Objective",
+            "pt": "Objetivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "planning-contents-tab",
+      "type": "TAB",
+      "title": "Contenidos",
+      "titleTranslations": {
+        "es": "Contenidos",
+        "en": "Contents",
+        "pt": "Conteúdos"
+      },
+      "icon": "library_books",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-contents",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#planificacionTieneContenido",
+          "renderMode": "Cards",
+          "ownership": "OWNED",
+          "children": [
+            {
+              "key": "planning-content-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "titleTranslations": {
+                "es": "Nombre del contenido",
+                "en": "Content name",
+                "pt": "Nome do conteúdo"
+              },
+              "title": "Nombre del contenido",
+              "children": []
+            },
+            {
+              "key": "planning-content-description",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#descripcion",
+              "titleTranslations": {
+                "es": "Descripción",
+                "en": "Description",
+                "pt": "Descrição"
+              },
+              "title": "Descripción",
+              "descriptionTranslations": {
+                "es": "Si es un tema, podés listar los subtemas que vas a trabajar. Si es una competencia, precisá qué debería poder hacer el estudiantado.",
+                "en": "For a topic, you can list the subtopics you will cover. For a competence, specify what students should be able to do.",
+                "pt": "Se for um tema, você pode listar os subtópicos abordados. Se for uma competência, indique o que os estudantes devem ser capazes de fazer."
+              },
+              "children": [],
+              "description": "Si es un tema, podés listar los subtemas que vas a trabajar. Si es una competencia, precisá qué debería poder hacer el estudiantado."
+            },
+            {
+              "key": "planning-content-class-hours",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasClase",
+              "titleTranslations": {
+                "es": "Horas de clase",
+                "en": "Class hours",
+                "pt": "Horas de aula"
+              },
+              "title": "Horas de clase",
+              "descriptionTranslations": {
+                "es": "Horas previstas de trabajo en clase.",
+                "en": "Planned in-class hours.",
+                "pt": "Horas previstas de atividades em aula."
+              },
+              "children": [],
+              "description": "Horas previstas de trabajo en clase.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-content-study-hours",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasEstudioPersonal",
+              "titleTranslations": {
+                "es": "Horas de estudio personal",
+                "en": "Independent study hours",
+                "pt": "Horas de estudo individual"
+              },
+              "title": "Horas de estudio personal",
+              "descriptionTranslations": {
+                "es": "Horas estimadas de trabajo autónomo.",
+                "en": "Estimated independent study hours.",
+                "pt": "Horas estimadas de estudo autônomo."
+              },
+              "children": [],
+              "description": "Horas estimadas de trabajo autónomo.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Contenidos de la planificación",
+            "en": "planning contents",
+            "pt": "Conteúdos do planejamento"
+          },
+          "title": "Contenidos de la planificación",
+          "descriptionTranslations": {
+            "es": "Ingresa los contenidos",
+            "en": "Enter the contents",
+            "pt": "Informe os conteúdos"
+          },
+          "description": "Ingresa los contenidos",
+          "itemLabel": "Contenido",
+          "itemLabelTranslations": {
+            "es": "Contenido",
+            "en": "Content item",
+            "pt": "Conteúdo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "planning-framework-tab",
+      "type": "TAB",
+      "title": "Diseño pedagógico",
+      "titleTranslations": {
+        "es": "Diseño pedagógico",
+        "en": "Pedagogical design",
+        "pt": "Projeto pedagógico"
+      },
+      "icon": "psychology",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-framework",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#planificacionTieneMarcoPedagogico",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "recommendation": {
+            "strategy": "ONTOLOGY_SIMILARITY",
+            "targetClassIri": "urn:idtc:ontology:curso-dictado#MarcoPedagogico",
+            "autoApply": false,
+            "allowManualOverride": false
+          },
+          "children": [
+            {
+              "key": "planning-framework-centrality",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#centralidadDe",
+              "titleTranslations": {
+                "es": "Foco principal",
+                "en": "Main focus",
+                "pt": "Foco principal"
+              },
+              "title": "Foco principal",
+              "descriptionTranslations": {
+                "es": "Seleccioná una o más dimensiones que la propuesta prioriza.",
+                "en": "Select one or more dimensions prioritised by the proposal.",
+                "pt": "Selecione uma ou mais dimensões que a proposta prioriza."
+              },
+              "children": [],
+              "description": "Seleccioná una o más dimensiones que la propuesta prioriza.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-framework-student",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#centralidadEstudiante",
+              "titleTranslations": {
+                "es": "Centralidad del estudiante",
+                "en": "Student centrality",
+                "pt": "Centralidade do estudante"
+              },
+              "title": "Centralidad del estudiante",
+              "descriptionTranslations": {
+                "es": "Agencia del estudiantado: su toma de decisiones, su autorregulación, su propósito y su participación en la evaluación. Tiene implicancias en el diseño de actividades.",
+                "en": "Student agency: decision-making, self-regulation, purpose, and participation in assessment. It has implications for activity design.",
+                "pt": "Agência dos estudantes: tomada de decisões, autorregulação, propósito e participação na avaliação. Tem implicações no desenho das atividades."
+              },
+              "children": [],
+              "description": "Agencia del estudiantado: su toma de decisiones, su autorregulación, su propósito y su participación en la evaluación. Tiene implicancias en el diseño de actividades.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-framework-interaction",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#interaccionSocial",
+              "titleTranslations": {
+                "es": "Interacción social",
+                "en": "Social interaction",
+                "pt": "Interação social"
+              },
+              "title": "Interacción social",
+              "descriptionTranslations": {
+                "es": "Indicá el nivel de trabajo colaborativo e interacción social.",
+                "en": "Indicate the level of collaborative work and social interaction.",
+                "pt": "Indique o nível de trabalho colaborativo e interação social."
+              },
+              "children": [],
+              "description": "Indicá el nivel de trabajo colaborativo e interacción social.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-framework-technology",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tecnologiaDigital",
+              "titleTranslations": {
+                "es": "Uso de tecnología digital",
+                "en": "Digital technology use",
+                "pt": "Uso de tecnologia digital"
+              },
+              "title": "Uso de tecnología digital",
+              "descriptionTranslations": {
+                "es": "Seleccioná el nivel de integración de tecnología digital.",
+                "en": "Select the level of digital technology integration.",
+                "pt": "Selecione o nível de integração de tecnologia digital."
+              },
+              "children": [],
+              "description": "Seleccioná el nivel de integración de tecnología digital.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-framework-role",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#rolDocente",
+              "titleTranslations": {
+                "es": "Rol docente",
+                "en": "Teacher role",
+                "pt": "Papel docente"
+              },
+              "title": "Rol docente",
+              "descriptionTranslations": {
+                "es": "Seleccioná las funciones que predominan en la propuesta. Un mismo equipo docente puede cumplir varias.",
+                "en": "Select the predominant functions in the proposal. A teaching team can fulfil several.",
+                "pt": "Selecione as funções predominantes na proposta. Uma equipe docente pode exercer várias."
+              },
+              "children": [],
+              "description": "Seleccioná las funciones que predominan en la propuesta. Un mismo equipo docente puede cumplir varias.",
+              "layout": {
+                "desktop": 12,
+                "tablet": 12,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "planning-system-framework-modified-at",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaModificacion",
+              "managedBySystem": true,
+              "systemExpression": {
+                "kind": "CURRENT_DATETIME"
+              },
+              "readOnly": true,
+              "hiddenWhenManaged": true,
+              "children": [],
+              "titleTranslations": {
+                "es": "Última actualización",
+                "en": "Last updated",
+                "pt": "Última atualização"
+              },
+              "descriptionTranslations": {
+                "es": "La aplicación actualiza esta fecha automáticamente.",
+                "en": "The application updates this date automatically.",
+                "pt": "A aplicação atualiza esta data automaticamente."
+              },
+              "title": "Última actualización",
+              "description": "La aplicación actualiza esta fecha automáticamente."
+            }
+          ],
+          "titleTranslations": {
+            "es": "Pautas para elaborar el marco pedagógico",
+            "en": "Guidelines for developing the pedagogical framework",
+            "pt": "Orientações para elaborar o modelo pedagógico"
+          },
+          "title": "Pautas para elaborar el marco pedagógico",
+          "descriptionTranslations": {
+            "es": "Definí tu perfil pedagógico y comparalo de forma orientativa con los marcos de referencia.",
+            "en": "Define your pedagogical profile and compare it with the reference frameworks.",
+            "pt": "Defina seu perfil pedagógico e compare-o de forma orientativa com os modelos de referência."
+          },
+          "description": "Definí tu perfil pedagógico y comparalo de forma orientativa con los marcos de referencia.",
+          "itemLabel": "Marco pedagógico",
+          "itemLabelTranslations": {
+            "es": "Marco pedagógico",
+            "en": "Pedagogical framework",
+            "pt": "Modelo pedagógico"
+          }
+        }
+      ]
+    },
+    {
+      "key": "planning-resources-tab",
+      "type": "TAB",
+      "title": "Recursos",
+      "titleTranslations": {
+        "es": "Recursos",
+        "en": "Resources",
+        "pt": "Recursos"
+      },
+      "icon": "menu_book",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-resources",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#planificacionTieneRecurso",
+          "renderMode": "Cards",
+          "ownership": "OWNED",
+          "children": [
+            {
+              "key": "planning-resource-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "children": [],
+              "titleTranslations": {
+                "es": "Nombre del recurso",
+                "en": "Resource name",
+                "pt": "Nome do recurso"
+              },
+              "descriptionTranslations": {
+                "es": "Ingresá un nombre que permita identificar el recurso.",
+                "en": "Enter a name that identifies the resource.",
+                "pt": "Informe um nome que permita identificar o recurso."
+              },
+              "title": "Nombre del recurso",
+              "description": "Ingresá un nombre que permita identificar el recurso."
+            },
+            {
+              "key": "planning-resource-bibliography-authors",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#autorBibliografia",
+              "children": [],
+              "title": "Autoría",
+              "titleTranslations": {
+                "es": "Autoría",
+                "en": "Authors",
+                "pt": "Autoria"
+              },
+              "condition": {
+                "operator": "CLASS_EQUALS",
+                "value": "urn:idtc:ontology:curso-dictado#Bibliografia"
+              }
+            },
+            {
+              "key": "planning-resource-comment",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#comentario",
+              "children": [],
+              "titleTranslations": {
+                "es": "Descripción o comentario",
+                "en": "Description or comment",
+                "pt": "Descrição ou comentário"
+              },
+              "descriptionTranslations": {
+                "es": "Agregá una breve explicación sobre el uso del recurso.",
+                "en": "Add a brief explanation of how the resource is used.",
+                "pt": "Adicione uma breve explicação sobre o uso do recurso."
+              },
+              "title": "Descripción o comentario",
+              "description": "Agregá una breve explicación sobre el uso del recurso."
+            },
+            {
+              "key": "planning-resource-bibliography-type",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tipoBibliografia",
+              "children": [],
+              "titleTranslations": {
+                "es": "Tipo de bibliografía",
+                "en": "Bibliography type",
+                "pt": "Tipo de bibliografia"
+              },
+              "descriptionTranslations": {
+                "es": "Indicá si la bibliografía es obligatoria o recomendada.",
+                "en": "Indicate whether the bibliography is required or recommended.",
+                "pt": "Indique se a bibliografia é obrigatória ou recomendada."
+              },
+              "title": "Tipo de bibliografía",
+              "description": "Indicá si la bibliografía es obligatoria o recomendada.",
+              "condition": {
+                "operator": "CLASS_EQUALS",
+                "value": "urn:idtc:ontology:curso-dictado#Bibliografia"
+              }
+            },
+            {
+              "key": "planning-resource-link",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEnlace",
+              "children": [],
+              "titleTranslations": {
+                "es": "Enlace",
+                "en": "Link",
+                "pt": "Link"
+              },
+              "descriptionTranslations": {
+                "es": "Enlace opcional al recurso.",
+                "en": "Optional link to the resource.",
+                "pt": "Link opcional para o recurso."
+              },
+              "title": "Enlace",
+              "description": "Enlace opcional al recurso."
+            },
+            {
+              "key": "planning-resource-contents",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#seAsocia",
+              "ownership": "REFERENCE",
+              "catalogSource": "AGGREGATE",
+              "children": [],
+              "titleTranslations": {
+                "es": "Contenidos relacionados",
+                "en": "Related contents",
+                "pt": "Conteúdos relacionados"
+              },
+              "descriptionTranslations": {
+                "es": "Asociá el recurso a uno o más contenidos. Primero agregá contenidos en la pestaña Contenidos para que aparezcan como opciones.",
+                "en": "Associate the resource with one or more content items. First add content in the Contents tab so it becomes available here.",
+                "pt": "Associe o recurso a um ou mais conteúdos. Primeiro adicione conteúdos na aba Conteúdos para que apareçam como opções."
+              },
+              "title": "Contenidos relacionados",
+              "description": "Asociá el recurso a uno o más contenidos. Primero agregá contenidos en la pestaña Contenidos para que aparezcan como opciones.",
+              "itemLabel": "Contenido relacionado",
+              "itemLabelTranslations": {
+                "es": "Contenido relacionado",
+                "en": "Related content",
+                "pt": "Conteúdo relacionado"
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Bibliografía y recursos",
+            "en": "Bibliography and resources",
+            "pt": "Bibliografia e recursos"
+          },
+          "descriptionTranslations": {
+            "es": "Recuerda que puedes buscar recursos educativos abiertos en [Colibrí](https://www.colibri.udelar.edu.uy/) u [OpenUdelar](https://openudelar.udelar.edu.uy/), también recuerda revisar la licencia antes de reutilizarlos.",
+            "en": "Remember that you can search for open educational resources in [Colibrí](https://www.colibri.udelar.edu.uy/) or [OpenUdelar](https://openudelar.udelar.edu.uy/), and remember to check the license before reusing them.",
+            "pt": "Lembre-se de que você pode buscar recursos educacionais abertos no [Colibrí](https://www.colibri.udelar.edu.uy/) ou no [OpenUdelar](https://openudelar.udelar.edu.uy/), e também verifique a licença antes de reutilizá-los."
+          },
+          "title": "Bibliografía y recursos",
+          "description": "Recuerda que puedes buscar recursos educativos abiertos en [Colibrí](https://www.colibri.udelar.edu.uy/) u [OpenUdelar](https://openudelar.udelar.edu.uy/), también recuerda revisar la licencia antes de reutilizarlos.",
+          "itemLabel": "Recurso",
+          "itemLabelTranslations": {
+            "es": "Recurso",
+            "en": "Resource",
+            "pt": "Recurso"
+          }
+        }
+      ]
+    },
+    {
+      "key": "planning-infrastructure-tab",
+      "type": "TAB",
+      "title": "Infraestructura",
+      "titleTranslations": {
+        "es": "Infraestructura",
+        "en": "Infrastructure",
+        "pt": "Infraestrutura"
+      },
+      "icon": "meeting_room",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-equipment",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEquipamiento",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "title": "Equipamiento",
+          "titleTranslations": {
+            "es": "Equipamiento",
+            "en": "Equipment",
+            "pt": "Equipamentos"
+          },
+          "children": [],
+          "itemLabel": "Equipamiento",
+          "itemLabelTranslations": {
+            "es": "Equipamiento",
+            "en": "Equipment",
+            "pt": "Equipamentos"
+          },
+          "description": "Equipamiento previsto para llevar adelante esta planificación.",
+          "descriptionTranslations": {
+            "es": "Equipamiento previsto para llevar adelante esta planificación.",
+            "en": "Equipment planned for carrying out this planning.",
+            "pt": "Equipamentos previstos para realizar este planejamento."
+          }
+        },
+        {
+          "key": "planning-spaces",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEspacioFisicoDisponible",
+          "ownership": "OWNED",
+          "catalogSource": null,
+          "title": "Espacios físicos disponibles",
+          "titleTranslations": {
+            "es": "Espacios físicos disponibles",
+            "en": "Available physical spaces",
+            "pt": "Espaços físicos disponíveis"
+          },
+          "children": [
+            {
+              "key": "planning-space-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "title": "Nombre",
+              "description": "Nombre con el que se identifica el espacio.",
+              "titleTranslations": {
+                "es": "Nombre",
+                "en": "Name",
+                "pt": "Nome"
+              },
+              "descriptionTranslations": {
+                "es": "Nombre con el que se identifica el espacio.",
+                "en": "Name used to identify the physical space.",
+                "pt": "Nome pelo qual o espaço é identificado."
+              },
+              "icon": "meeting_room",
+              "layout": {
+                "desktop": 12,
+                "tablet": 12,
+                "mobile": 12
+              },
+              "visible": true,
+              "children": []
+            },
+            {
+              "key": "planning-space-capacity",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#capacidad",
+              "title": "Capacidad",
+              "description": "Cantidad de personas que admite el espacio.",
+              "titleTranslations": {
+                "es": "Capacidad",
+                "en": "Capacity",
+                "pt": "Capacidade"
+              },
+              "descriptionTranslations": {
+                "es": "Cantidad de personas que admite el espacio.",
+                "en": "Number of people the space can accommodate.",
+                "pt": "Quantidade de pessoas comportadas pelo espaço."
+              },
+              "icon": "groups",
+              "layout": {
+                "desktop": 6,
+                "tablet": 12,
+                "mobile": 12
+              },
+              "visible": true,
+              "children": []
+            },
+            {
+              "key": "planning-space-distancing",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneProtocoloDeDistanciamiento",
+              "title": "Protocolo de distanciamiento",
+              "description": "Indicá si el espacio requiere un protocolo de distanciamiento.",
+              "titleTranslations": {
+                "es": "Protocolo de distanciamiento",
+                "en": "Distancing protocol",
+                "pt": "Protocolo de distanciamento"
+              },
+              "descriptionTranslations": {
+                "es": "Indicá si el espacio requiere un protocolo de distanciamiento.",
+                "en": "Indicate whether the space requires a distancing protocol.",
+                "pt": "Indique se o espaço requer protocolo de distanciamento."
+              },
+              "icon": "social_distance",
+              "layout": {
+                "desktop": 6,
+                "tablet": 12,
+                "mobile": 12
+              },
+              "visible": true,
+              "defaultValue": false,
+              "children": []
+            }
+          ],
+          "itemLabel": "Espacio físico",
+          "itemLabelTranslations": {
+            "es": "Espacio físico",
+            "en": "Physical space",
+            "pt": "Espaço físico"
+          },
+          "renderMode": "Cards"
+        }
+      ]
+    },
+    {
+      "key": "planning-platforms-tab",
+      "type": "TAB",
+      "title": "Plataformas",
+      "titleTranslations": {
+        "es": "Plataformas",
+        "en": "Platforms",
+        "pt": "Plataformas"
+      },
+      "icon": "devices",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-platforms",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tienePlataformaDigitalDisponible",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "title": "Plataformas disponibles",
+          "titleTranslations": {
+            "es": "Plataformas disponibles",
+            "en": "Available platforms",
+            "pt": "Plataformas disponíveis"
+          },
+          "children": [],
+          "itemLabel": "Plataforma digital",
+          "itemLabelTranslations": {
+            "es": "Plataforma digital",
+            "en": "Digital platform",
+            "pt": "Plataforma digital"
+          }
+        },
+        {
+          "key": "planning-main-platform",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tienePlataformaPrincipal",
+          "ownership": "REFERENCE",
+          "catalogSource": "AGGREGATE",
+          "title": "Plataforma principal",
+          "titleTranslations": {
+            "es": "Plataforma principal",
+            "en": "Main platform",
+            "pt": "Plataforma principal"
+          },
+          "children": [],
+          "itemLabel": "Plataforma principal",
+          "itemLabelTranslations": {
+            "es": "Plataforma principal",
+            "en": "Main platform",
+            "pt": "Plataforma principal"
+          },
+          "description": "Elegí una de las plataformas disponibles que ya guardaste en esta planificación.",
+          "descriptionTranslations": {
+            "es": "Elegí una de las plataformas disponibles que ya guardaste en esta planificación.",
+            "en": "Choose one of the available platforms already saved in this planning.",
+            "pt": "Escolha uma das plataformas disponíveis já salvas neste planejamento."
+          }
+        },
+        {
+          "key": "planning-main-platform-url",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#urlPlataformaPrincipal",
+          "title": "URL de plataforma",
+          "titleTranslations": {
+            "es": "URL de plataforma",
+            "en": "Platform URL",
+            "pt": "URL da plataforma"
+          },
+          "children": []
+        },
+        {
+          "key": "planning-technical-support",
+          "type": "PROPERTY",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#asistenciaTecnica",
+          "title": "Asistencia técnica",
+          "titleTranslations": {
+            "es": "Asistencia técnica",
+            "en": "Technical support",
+            "pt": "Suporte técnico"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "planning-modules-tab",
+      "type": "TAB",
+      "title": "Módulos y unidades",
+      "titleTranslations": {
+        "es": "Módulos y unidades",
+        "en": "Modules and units",
+        "pt": "Módulos e unidades"
+      },
+      "icon": "account_tree",
+      "layout": {
+        "desktop": 12,
+        "tablet": 12,
+        "mobile": 12
+      },
+      "children": [
+        {
+          "key": "planning-modules",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#contieneModulo",
+          "ownership": "OWNED",
+          "renderMode": "Cards",
+          "recommendation": {
+            "strategy": "REASONER",
+            "targetClassIri": "urn:idtc:ontology:curso-dictado#Modulo",
+            "autoApply": true,
+            "allowManualOverride": false
+          },
+          "title": "Módulos de la planificación",
+          "titleTranslations": {
+            "es": "Módulos de la planificación",
+            "en": "planning modules",
+            "pt": "Módulos do planejamento"
+          },
+          "children": [
+            {
+              "key": "planning-module-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "title": "Nombre",
+              "titleTranslations": {
+                "es": "Nombre",
+                "en": "Name",
+                "pt": "Nome"
+              },
+              "children": []
+            },
+            {
+              "key": "planning-module-modality",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#conModalidadModulo",
+              "ownership": "REFERENCE",
+              "catalogSource": "ONTOLOGY",
+              "title": "Modalidad",
+              "titleTranslations": {
+                "es": "Modalidad",
+                "en": "Modality",
+                "pt": "Modalidade"
+              },
+              "children": [],
+              "itemLabel": "Modalidad",
+              "itemLabelTranslations": {
+                "es": "Modalidad",
+                "en": "Module modality",
+                "pt": "Modalidade"
+              }
+            },
+            {
+              "key": "planning-module-start",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaInicio",
+              "title": "Inicio",
+              "titleTranslations": {
+                "es": "Inicio",
+                "en": "Start",
+                "pt": "Início"
+              },
+              "children": []
+            },
+            {
+              "key": "planning-module-end",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaFin",
+              "title": "Fin",
+              "titleTranslations": {
+                "es": "Fin",
+                "en": "End",
+                "pt": "Término"
+              },
+              "children": []
+            },
+            {
+              "key": "planning-module-units",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneUnidad",
+              "ownership": "OWNED",
+              "renderMode": "Cards",
+              "title": "Unidades",
+              "titleTranslations": {
+                "es": "Unidades",
+                "en": "Units",
+                "pt": "Unidades"
+              },
+              "children": [
+                {
+                  "key": "planning-unit-description",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#descripcion",
+                  "title": "Descripción",
+                  "titleTranslations": {
+                    "es": "Descripción",
+                    "en": "Description",
+                    "pt": "Descrição"
+                  },
+                  "children": []
+                },
+                {
+                  "key": "planning-unit-hours",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#horasDeUnidad",
+                  "title": "Horas",
+                  "titleTranslations": {
+                    "es": "Horas",
+                    "en": "Hours",
+                    "pt": "Horas"
+                  },
+                  "children": []
+                },
+                {
+                  "key": "planning-unit-start",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#fechaInicioEvaluacion",
+                  "title": "Inicio",
+                  "titleTranslations": {
+                    "es": "Inicio",
+                    "en": "Start",
+                    "pt": "Início"
+                  },
+                  "children": []
+                },
+                {
+                  "key": "planning-unit-end",
+                  "type": "PROPERTY",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#fechaFinEvaluacion",
+                  "title": "Fin",
+                  "titleTranslations": {
+                    "es": "Fin",
+                    "en": "End",
+                    "pt": "Término"
+                  },
+                  "children": []
+                },
+                {
+                  "key": "planning-unit-content",
+                  "type": "RELATION",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#abordaContenido",
+                  "ownership": "REFERENCE",
+                  "catalogSource": "AGGREGATE",
+                  "title": "Contenido",
+                  "titleTranslations": {
+                    "es": "Contenido",
+                    "en": "Content",
+                    "pt": "Conteúdo"
+                  },
+                  "children": [],
+                  "itemLabel": "Contenido",
+                  "itemLabelTranslations": {
+                    "es": "Contenido",
+                    "en": "Content item",
+                    "pt": "Conteúdo"
+                  },
+                  "description": "Elegí entre los contenidos ya guardados en esta planificación.",
+                  "descriptionTranslations": {
+                    "es": "Elegí entre los contenidos ya guardados en esta planificación.",
+                    "en": "Choose from the contents already saved in this planning.",
+                    "pt": "Escolha entre os conteúdos já salvos neste planejamento."
+                  }
+                },
+                {
+                  "key": "planning-unit-resource",
+                  "type": "RELATION",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#usaRecurso",
+                  "ownership": "REFERENCE",
+                  "catalogSource": "AGGREGATE",
+                  "title": "Recursos",
+                  "titleTranslations": {
+                    "es": "Recursos",
+                    "en": "Resources",
+                    "pt": "Recursos"
+                  },
+                  "children": [],
+                  "itemLabel": "Recurso",
+                  "itemLabelTranslations": {
+                    "es": "Recurso",
+                    "en": "Resource",
+                    "pt": "Recurso"
+                  },
+                  "description": "Elegí entre los recursos ya guardados en esta planificación.",
+                  "descriptionTranslations": {
+                    "es": "Elegí entre los recursos ya guardados en esta planificación.",
+                    "en": "Choose from the resources already saved in this planning.",
+                    "pt": "Escolha entre os recursos já salvos neste planejamento."
+                  }
+                },
+                {
+                  "key": "planning-unit-evaluation",
+                  "type": "RELATION",
+                  "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEvaluacion",
+                  "ownership": "OWNED",
+                  "renderMode": "Cards",
+                  "title": "Evaluaciones",
+                  "titleTranslations": {
+                    "es": "Evaluaciones",
+                    "en": "Assessments",
+                    "pt": "Avaliações"
+                  },
+                  "children": [
+                    {
+                      "key": "planning-evaluation-name",
+                      "type": "PROPERTY",
+                      "propertyIri": "urn:idtc:ontology:curso-dictado#nombreEvaluacion",
+                      "title": "Nombre",
+                      "titleTranslations": {
+                        "es": "Nombre",
+                        "en": "Name",
+                        "pt": "Nome"
+                      },
+                      "children": []
+                    },
+                    {
+                      "key": "planning-evaluation-description",
+                      "type": "PROPERTY",
+                      "propertyIri": "urn:idtc:ontology:curso-dictado#descripcionEvaluacion",
+                      "title": "Descripción",
+                      "titleTranslations": {
+                        "es": "Descripción",
+                        "en": "Description",
+                        "pt": "Descrição"
+                      },
+                      "children": []
+                    },
+                    {
+                      "key": "planning-evaluation-maximum-score",
+                      "type": "PROPERTY",
+                      "propertyIri": "urn:idtc:ontology:curso-dictado#puntajeMaximo",
+                      "title": "Puntaje máximo",
+                      "titleTranslations": {
+                        "es": "Puntaje máximo",
+                        "en": "Maximum score",
+                        "pt": "Pontuação máxima"
+                      },
+                      "children": []
+                    },
+                    {
+                      "key": "planning-evaluation-tool-usages",
+                      "type": "RELATION",
+                      "propertyIri": "urn:idtc:ontology:curso-dictado#tieneUsoDeHerramienta",
+                      "ownership": "OWNED",
+                      "renderMode": "Cards",
+                      "title": "Uso de herramientas",
+                      "titleTranslations": {
+                        "es": "Uso de herramientas",
+                        "en": "Tool usage",
+                        "pt": "Uso de ferramentas"
+                      },
+                      "children": [
+                        {
+                          "key": "planning-tool-usage-description",
+                          "type": "PROPERTY",
+                          "propertyIri": "urn:idtc:ontology:curso-dictado#descripcionUsoHerramienta",
+                          "title": "Descripción",
+                          "titleTranslations": {
+                            "es": "Descripción",
+                            "en": "Description",
+                            "pt": "Descrição"
+                          },
+                          "children": []
+                        },
+                        {
+                          "key": "planning-tool-usage-support",
+                          "type": "PROPERTY",
+                          "propertyIri": "urn:idtc:ontology:curso-dictado#soporte",
+                          "title": "Soporte",
+                          "titleTranslations": {
+                            "es": "Soporte",
+                            "en": "Support",
+                            "pt": "Suporte"
+                          },
+                          "children": []
+                        },
+                        {
+                          "key": "planning-tool-usage-tool",
+                          "type": "RELATION",
+                          "propertyIri": "urn:idtc:ontology:curso-dictado#utilizaHerramienta",
+                          "ownership": "REFERENCE",
+                          "catalogSource": "ONTOLOGY",
+                          "title": "Herramienta",
+                          "titleTranslations": {
+                            "es": "Herramienta",
+                            "en": "Tool",
+                            "pt": "Ferramenta"
+                          },
+                          "children": []
+                        }
+                      ],
+                      "itemLabel": "Uso de herramienta",
+                      "itemLabelTranslations": {
+                        "es": "Uso de herramienta",
+                        "en": "Tool usage",
+                        "pt": "Uso de ferramenta"
+                      }
+                    }
+                  ],
+                  "itemLabel": "Evaluación",
+                  "itemLabelTranslations": {
+                    "es": "Evaluación",
+                    "en": "Assessment",
+                    "pt": "Avaliação"
+                  }
+                }
+              ],
+              "itemLabel": "Unidad",
+              "itemLabelTranslations": {
+                "es": "Unidad",
+                "en": "Unit",
+                "pt": "Unidade"
+              }
+            },
+            {
+              "key": "planning-module-spaces",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#utilizaEspacioFisico",
+              "ownership": "REFERENCE",
+              "catalogSource": "AGGREGATE",
+              "condition": {
+                "operator": "IN",
+                "propertyIri": "urn:idtc:ontology:curso-dictado#conModalidadModulo",
+                "value": [
+                  "urn:idtc:ontology:curso-dictado#Presencial",
+                  "urn:idtc:ontology:curso-dictado#Hibrida"
+                ]
+              },
+              "title": "Espacios físicos",
+              "titleTranslations": {
+                "es": "Espacios físicos",
+                "en": "Physical spaces",
+                "pt": "Espaços físicos"
+              },
+              "children": [],
+              "itemLabel": "Espacio físico",
+              "itemLabelTranslations": {
+                "es": "Espacio físico",
+                "en": "Physical space",
+                "pt": "Espaço físico"
+              },
+              "description": "Elegí entre los espacios físicos disponibles que ya guardaste en esta planificación.",
+              "descriptionTranslations": {
+                "es": "Elegí entre los espacios físicos disponibles que ya guardaste en esta planificación.",
+                "en": "Choose from the available physical spaces already saved in this planning.",
+                "pt": "Escolha entre os espaços físicos disponíveis já salvos neste planejamento."
+              }
+            },
+            {
+              "key": "planning-module-platforms",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#utilizaPlataformaDigital",
+              "ownership": "REFERENCE",
+              "catalogSource": "AGGREGATE",
+              "condition": {
+                "operator": "IN",
+                "propertyIri": "urn:idtc:ontology:curso-dictado#conModalidadModulo",
+                "value": [
+                  "urn:idtc:ontology:curso-dictado#Online",
+                  "urn:idtc:ontology:curso-dictado#Hibrida"
+                ]
+              },
+              "title": "Plataformas digitales",
+              "titleTranslations": {
+                "es": "Plataformas digitales",
+                "en": "Digital platforms",
+                "pt": "Plataformas digitais"
+              },
+              "children": [],
+              "itemLabel": "Plataforma digital",
+              "itemLabelTranslations": {
+                "es": "Plataforma digital",
+                "en": "Digital platform",
+                "pt": "Plataforma digital"
+              },
+              "description": "Elegí entre las plataformas disponibles que ya guardaste en esta planificación.",
+              "descriptionTranslations": {
+                "es": "Elegí entre las plataformas disponibles que ya guardaste en esta planificación.",
+                "en": "Choose from the available platforms already saved in this planning.",
+                "pt": "Escolha entre as plataformas disponíveis já salvos neste planejamento."
+              }
+            }
+          ],
+          "itemLabel": "Módulo",
+          "itemLabelTranslations": {
+            "es": "Módulo",
+            "en": "Module",
+            "pt": "Módulo"
+          }
+        }
+      ]
+    }
+  ]
+}

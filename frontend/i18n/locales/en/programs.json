@@ -1,0 +1,103 @@
+{
+  "programs": {
+    "teacher": {
+      "layout": {
+        "navigation": "Teacher navigation",
+        "programs": "Programmes",
+        "role": "Teacher",
+        "openNavigation": "Open navigation",
+        "changePassword": "Change password",
+        "currentPassword": "Current password",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm password",
+        "passwordMismatch": "Passwords do not match.",
+        "passwordError": "The password could not be changed."
+      },
+      "create": {
+        "draftName": "Draft programme",
+        "warningTitle": "A draft will be created",
+        "warningText": "Continuing creates a draft programme so you can complete its academic information.",
+        "confirm": "Create draft"
+      },
+      "list": {
+        "eyebrow": "Programmes",
+        "title": "My programmes",
+        "subtitle": "Create and organise the programmes you can later plan and run from Teaching.",
+        "newProgram": "New programme",
+        "search": "Search programmes",
+        "filter": "Filter by status",
+        "all": "All",
+        "active": "Active",
+        "archived": "Archived",
+        "draft": "Draft",
+        "published": "Published",
+        "results": "{count} result | {count} results",
+        "loading": "Loading programmes…",
+        "credits": "{count} credit | {count} credits",
+        "creditsLabel": "Credits",
+        "updatedAt": "Last change",
+        "notDefined": "Not defined",
+        "nameFallback": "Untitled programme",
+        "open": "Open",
+        "emptyTitle": "There are no programmes yet",
+        "emptyText": "Create the first one by completing the academic form.",
+        "previous": "Previous",
+        "next": "Next",
+        "filteredEmptyTitle": "No programs match the filters",
+        "filteredEmptyText": "Try changing the search or selected status."
+      },
+      "detail": {
+        "loading": "Loading programme…",
+        "programEntity": "Programme",
+        "programHelp": "Complete its information and publish it when it is ready for planning.",
+        "back": "Programmes",
+        "archive": "Archive programme",
+        "archiveTitle": "Archive this programme?",
+        "archiveText": "{name} will no longer be available for new plannings. Existing information will be preserved.",
+        "archiveConfirm": "Archive programme",
+        "copy": "Duplicate programme",
+        "copyTitle": "Duplicate this programme",
+        "copyHelp": "“{name}” will be created as a new draft without changing the original.",
+        "copyHelpTitle": "What happens when I duplicate?",
+        "copyHelpInfo": "A copy will be created as a new draft from {name}, without changing the original or copying collaborators.",
+        "copyGeneratedName": "{name} — copy",
+        "createPlanning": "Create planning",
+        "createPlanningHelpTitle": "What happens when I create a planning?",
+        "createPlanningHelpText": "A new planning draft will be created based on {name}, without changing the published programme.",
+        "publish": "Publish",
+        "tabs": {
+          "program": "Programme",
+          "edit": "Edit programme",
+          "aiSources": "Sources for the AI assistant"
+        },
+        "aiSourcesHelpTitle": "How sources are used",
+        "aiSourcesHelp": "Materials such as exercise guides, assessment guidelines or the current syllabus can serve as references for the assistant in chats about this programme and its associated plans and developments. The assistant can consult sources that are available and enabled when you have access to the programme. If the assistant cites a source, the reference appears under Sources below the response.",
+        "aiSourcesArchived": "This programme is archived. You can view its sources and change whether they are enabled.",
+        "saveProgram": "Save programme",
+        "publishedEditLabel": "Published · Editable",
+        "programSaved": "Programme details were saved.",
+        "noChanges": "No programme data was changed.",
+        "saved": "Draft saved.",
+        "publishedSuccess": "The programme was published.",
+        "publishTitle": "Publish this programme?",
+        "publishHelpTitle": "What happens when I publish?",
+        "archiveHelpTitle": "What happens when I archive?",
+        "publishedFormUnavailable": "The programme was published. Reload to view its form.",
+        "assistantFormHelp": "You can ask the assistant about any field in this form.",
+        "publishText": "It will become available for new plannings. Afterwards, only information enabled by the institution can be corrected.",
+        "publishConfirm": "Publish",
+        "cannotPublishTitle": "The programme cannot be published yet",
+        "cannotPublishText": "Review these items and try again:",
+        "understood": "Got it",
+        "validation": {
+          "review": "Review the required programme information."
+        }
+      },
+      "form": {
+        "showOptions": "Show options",
+        "useCustomOption": "Use “{option}”",
+        "chooseListedOption": "Choose an option from the list."
+      }
+    }
+  }
+}

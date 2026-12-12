@@ -1,0 +1,8 @@
+{
+  "formKey": "program-edit",
+  "name": "Edición de programa",
+  "targetClassIri": "urn:idtc:ontology:curso-dictado#Programa",
+  "operation": "EDIT",
+  "copyOf": "program-create",
+  "readOnly": true
+}

@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "SEMANTIC_SUBMISSION_INVALID": "No se pudo guardar porque hay datos incompletos o no válidos. Revisá los campos marcados.",
+    "FORM_SUBMISSION_REQUIRED": "No se recibieron los datos del formulario. Recargá la página.",
+    "SEMANTIC_VALIDATION_FAILED": "Hay datos que no cumplen las reglas académicas vigentes.",
+    "SEMANTIC_RELEASE_NOT_FOUND": "No hay una configuración académica activa disponible.",
+    "PROGRAM_NOT_FOUND": "No se encontró el programa.",
+    "PROGRAM_ARCHIVED": "Un programa archivado no se puede modificar.",
+    "PROGRAM_COPY_REQUIRES_PUBLISHED_OR_ARCHIVED": "Sólo se puede duplicar un programa publicado o archivado.",
+    "PROGRAM_FIELD_READ_ONLY": "Este dato es de solo lectura y no se puede modificar.",
+    "PROGRAM_STATUS_TRANSITION_INVALID": "La acción no corresponde al estado actual del programa.",
+    "PROGRAM_NAME_REQUIRED": "Ingresá el nombre del programa.",
+    "SUBMISSION_ROOT_ID_INVALID": "Los datos abiertos ya no corresponden a este recurso. Recargá la página.",
+    "FORM_DEFINITION_NOT_FOUND": "No se encontró la configuración de este formulario.",
+    "FORM_DEFINITION_INVALID": "El diseño contiene problemas que deben corregirse antes de publicarlo.",
+    "FORM_REQUIRED_NODE_REMOVAL_FORBIDDEN": "La información obligatoria que ya forma parte del formulario no se puede eliminar. Podés editarla o moverla.",
+    "FORM_DRAFT_REQUIRED": "No hay un borrador para publicar.",
+    "FORM_SEMANTIC_MODEL_INCOMPATIBLE": "Las reglas de datos cambiaron. Revisá el formulario.",
+    "FORM_VERSION_REQUIRED": "No se indicó qué versión del formulario debe usarse.",
+    "FORM_VERSION_NOT_FOUND": "La versión del formulario ya no está disponible.",
+    "FORM_VERSION_NOT_ACTIVE": "Esta versión del formulario ya no está activa. Recargá la página.",
+    "FORM_SLOT_MISMATCH": "El formulario elegido no corresponde a esta operación.",
+    "FORM_ACTIVE_VERSION_MISSING": "Todavía no hay un formulario publicado para esta operación."
+  }
+}

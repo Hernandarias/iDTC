@@ -1,0 +1,48 @@
+{
+  "help": "Ajuda",
+  "openApp": "Acessar o iDTC",
+  "projectName": "Intelligent Diseña Tu Curso",
+  "headline": "Planeje sua disciplina.",
+  "headlineAccent": "Acompanhe as aulas.",
+  "description": "O iDTC conecta o programa, o planejamento de cada período e o que acontece durante as aulas. Trabalhe em equipe e consulte o assistente com o contexto da sua disciplina.",
+  "manualAction": "Explorar o manual",
+  "flowTitle": "Etapas de uma disciplina",
+  "program": {
+    "label": "Programa",
+    "description": "Defina objetivos, conteúdos e avaliação."
+  },
+  "planning": {
+    "label": "Planejamento",
+    "description": "Organize a proposta para um período."
+  },
+  "development": {
+    "label": "Desenvolvimento",
+    "description": "Acompanhe uma oferta e registre as mudanças."
+  },
+  "manualTitle": "Manual docente",
+  "manualDescription": "Busque uma tarefa ou escolha um capítulo para ver o que você pode fazer.",
+  "manualLanguage": "Manual em espanhol",
+  "searchLabel": "Buscar no manual",
+  "chapters": "Capítulos do manual",
+  "manualOverview": "Visão geral",
+  "manualTasks": "Tarefas deste capítulo",
+  "manualBack": "Voltar para {chapter}",
+  "manualLocation": "Onde encontrar",
+  "manualLocationCapture": "Ver captura de referência",
+  "manualCapture": "Abrir captura em tamanho original",
+  "searchResults": "Resultados da busca",
+  "searchEmpty": "Nenhum resultado para “{query}”. Tente outra palavra.",
+  "about": {
+    "title": "Sobre o projeto",
+    "origin": "O iDTC é um projeto de conclusão de curso de Engenharia da Computação da Faculdade de Engenharia, Universidad de la República. Dá continuidade ao Diseña Tu Curso (2023) e ajuda as equipes docentes a aproveitar em novas ofertas da disciplina o que aprenderam nas anteriores.",
+    "purposeTitle": "Do planejamento ao acompanhamento",
+    "purpose": "Cada oferta da disciplina parte de um planejamento. Durante as aulas, você pode registrar acontecimentos no diário de bordo, revisar o planejamento e consultar dados importados do EVA/Moodle. O assistente pode ajudar a revisar atividades e avaliações com base nas fontes da disciplina. As decisões pedagógicas ficam a cargo da equipe docente.",
+    "manualLink": "Ir ao manual docente",
+    "team": "Equipe do projeto",
+    "authors": "Autores",
+    "supervisor": "Orientadora",
+    "coSupervisor": "Coorientadora",
+    "teachingExpert": "Especialista em docência"
+  },
+  "projectCredit": "Faculdade de Engenharia · Universidad de la República"
+}

@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "SEMANTIC_SUBMISSION_INVALID": "Não foi possível salvar porque há dados incompletos ou inválidos. Verifique os campos indicados.",
+    "FORM_SUBMISSION_REQUIRED": "Os dados do formulário não foram recebidos. Recarregue a página.",
+    "SEMANTIC_VALIDATION_FAILED": "Existem dados que não atendem às normas acadêmicas vigentes.",
+    "SEMANTIC_RELEASE_NOT_FOUND": "Não há uma configuração acadêmica ativa disponível.",
+    "PROGRAM_NOT_FOUND": "Programa não encontrado.",
+    "PROGRAM_ARCHIVED": "Um programa arquivado não pode ser modificado.",
+    "PROGRAM_COPY_REQUIRES_PUBLISHED_OR_ARCHIVED": "Só é possível duplicar um programa publicado ou arquivado.",
+    "PROGRAM_FIELD_READ_ONLY": "Este dado é somente leitura e não pode ser modificado.",
+    "PROGRAM_STATUS_TRANSITION_INVALID": "A ação não é permitida para o status atual do programa.",
+    "PROGRAM_NAME_REQUIRED": "Informe o nome do programa.",
+    "SUBMISSION_ROOT_ID_INVALID": "Os dados abertos não correspondem mais a este recurso. Recarregue a página.",
+    "FORM_DEFINITION_NOT_FOUND": "Configuração do formulário não encontrada.",
+    "FORM_DEFINITION_INVALID": "O modelo contém problemas que devem ser corrigidos antes da publicação.",
+    "FORM_REQUIRED_NODE_REMOVAL_FORBIDDEN": "As informações obrigatórias que já fazem parte do formulário não podem ser removidas. Você pode editá-las ou movê-las.",
+    "FORM_DRAFT_REQUIRED": "Não há um rascunho para publicar.",
+    "FORM_SEMANTIC_MODEL_INCOMPATIBLE": "As regras de dados foram alteradas. Revise o formulário.",
+    "FORM_VERSION_REQUIRED": "A versão do formulário a ser utilizada não foi informada.",
+    "FORM_VERSION_NOT_FOUND": "A versão do formulário não está mais disponível.",
+    "FORM_VERSION_NOT_ACTIVE": "Esta versão do formulário não está mais ativa. Recarregue a página.",
+    "FORM_SLOT_MISMATCH": "O formulário selecionado não corresponde a esta operação.",
+    "FORM_ACTIVE_VERSION_MISSING": "Ainda não há um formulário publicado para esta operação."
+  }
+}

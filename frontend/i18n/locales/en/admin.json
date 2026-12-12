@@ -1,0 +1,204 @@
+{
+  "admin": {
+    "nav": {
+      "users": "Users",
+      "academic": "Academic settings",
+      "forms": "Forms",
+      "aiSources": "System documents",
+      "aiSettings": "AI settings",
+      "openNavigation": "Open administration navigation"
+    },
+    "academic": {
+      "eyebrow": "Academic organization",
+      "title": "Academic settings",
+      "description": "Define the options teachers will find when preparing their programmes.",
+      "version": "Edition {version}",
+      "draftPending": "There are unpublished changes",
+      "upToDate": "Everything is published",
+      "saveDraft": "Save draft",
+      "publish": "Publish changes",
+      "discard": "Discard draft",
+      "active": "Active",
+      "inactive": "Inactive",
+      "removeNew": "Remove unsaved item",
+      "stats": {
+        "areas": "areas",
+        "careers": "degrees",
+        "frameworks": "new frameworks",
+        "fields": "new fields"
+      },
+      "tabs": {
+        "catalogs": "Areas and degrees",
+        "frameworks": "Teaching frameworks",
+        "fields": "Form fields"
+      },
+      "catalogs": {
+        "guidance": "Active options appear as suggestions. You can deactivate an option without affecting programmes that already use it.",
+        "customAreas": "Allow other areas",
+        "customSubareas": "Allow other subareas",
+        "customCareers": "Allow other degrees",
+        "customHelp": "Teachers can enter an option that is not on the list.",
+        "organization": "Knowledge organization",
+        "areasTitle": "Areas and subareas",
+        "addArea": "Add area",
+        "addSubarea": "Add subarea",
+        "areaName": "Area name",
+        "subareaName": "Subarea name",
+        "emptyAreas": "No areas have been defined yet. Teachers can still enter them when custom values are enabled.",
+        "programs": "Academic offering",
+        "careersTitle": "Degrees",
+        "addCareer": "Add degree",
+        "careerName": "Degree name",
+        "emptyCareers": "There are no degrees in the list yet."
+      },
+      "frameworks": {
+        "guidance": "Combine criteria to create new teaching suggestions. The original frameworks remain protected.",
+        "title": "Additional frameworks",
+        "description": "They will be recommended when a teacher's answers match the selected criteria.",
+        "add": "New framework",
+        "emptyTitle": "No additional frameworks",
+        "emptyText": "You can create one without changing the frameworks included with iDTC.",
+        "newName": "New framework",
+        "newHelp": "Complete its name and the criteria that represent it.",
+        "name": "Name",
+        "help": "Description for teachers",
+        "anyValue": "Do not consider"
+      },
+      "fields": {
+        "guidance": "New fields appear in the institutional section of the form. The original fields remain unchanged.",
+        "title": "Institutional fields",
+        "description": "Add institution-specific information without rebuilding the form.",
+        "add": "New field",
+        "emptyTitle": "No additional fields",
+        "emptyText": "Create a field when you need information that is not included in the form.",
+        "newName": "New field",
+        "name": "Visible name",
+        "type": "Answer type",
+        "help": "Short guidance",
+        "options": "Options",
+        "optionsPlaceholder": "One option per line",
+        "optionInputPlaceholder": "Type an option",
+        "optionInputHelp": "Use the button or Enter, or paste several options at once.",
+        "addOption": "Add",
+        "removeOption": "Remove {option}",
+        "optionDuplicate": "That option has already been added.",
+        "preview": "Preview",
+        "previewBoolean": "Teacher response",
+        "required": "Required to publish",
+        "requiredHelp": "The draft can still be saved while empty.",
+        "multiple": "Allow multiple answers",
+        "multipleHelp": "Teachers can select or enter more than one.",
+        "types": {
+          "text": "Short text",
+          "textarea": "Long text",
+          "select": "Option list",
+          "number": "Number",
+          "boolean": "Yes or no"
+        }
+      },
+      "publishDialog": {
+        "title": "Publish these settings",
+        "text": "Active options will become available to teachers. Published programmes will not change."
+      },
+      "discardDialog": {
+        "title": "Discard changes",
+        "text": "You will return to the latest published settings."
+      },
+      "leaveDialog": {
+        "title": "There are unsaved changes",
+        "text": "If you leave now, changes made since the last save will be lost.",
+        "stay": "Keep editing",
+        "leave": "Leave without saving"
+      },
+      "validation": {
+        "incomplete": "Review the highlighted items before saving."
+      },
+      "messages": {
+        "draftSaved": "Draft saved.",
+        "published": "Settings published.",
+        "discarded": "Changes discarded."
+      }
+    },
+    "users": {
+      "eyebrow": "Administration",
+      "title": "Users and roles",
+      "description": "Manage access, roles and status for everyone using iDTC.",
+      "new": "New user",
+      "searchField": "Search field",
+      "searchFields": {
+        "FULL_NAME": "Full name",
+        "FIRST_NAME": "First name",
+        "LAST_NAME": "Last name",
+        "EMAIL": "Email",
+        "DOCUMENT": "Document",
+        "INSTITUTION": "Institution"
+      },
+      "roleFilter": "Filter by role",
+      "statusFilter": "Filter by status",
+      "empty": "No users match the selected filters.",
+      "loadError": "The user list could not be loaded.",
+      "results": "{from}–{to} of {total} users",
+      "pageSize": "Per page",
+      "table": {
+        "user": "User",
+        "document": "Document",
+        "role": "Role",
+        "institution": "Institution",
+        "status": "Status",
+        "lastLogin": "Last login"
+      },
+      "roles": {
+        "ADMIN": "Administrator",
+        "TEACHER": "Teacher",
+        "STUDENT": "Student"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive"
+      },
+      "form": {
+        "createTitle": "New user",
+        "editTitle": "Edit user",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "document": "Document",
+        "email": "Email",
+        "institution": "Institution",
+        "role": "Role",
+        "status": "Status",
+        "locale": "Preferred language",
+        "password": "Initial password (optional)",
+        "passwordHelp": "Leave this blank to generate a temporary password.",
+        "required": "Complete all required fields."
+      },
+      "disable": "Disable",
+      "reactivate": "Reactivate",
+      "resetPassword": "Reset password",
+      "resetPasswordTitle": "Assign a new password",
+      "resetPasswordDescription": "{name}'s current password will be invalidated and a temporary one will be generated. This action requires confirmation.",
+      "disableTitle": "Disable user",
+      "disableDescription": "{name} will no longer be able to sign in, but their data will be preserved.",
+      "reactivateTitle": "Reactivate user",
+      "reactivateDescription": "{name} will regain access to the system.",
+      "temporaryPasswordTitle": "Temporary password",
+      "temporaryPasswordDescription": "Copy it now and give it to the user. They can change it later from their account.",
+      "created": "User created successfully.",
+      "updated": "User updated successfully.",
+      "disabled": "User disabled.",
+      "reactivated": "User reactivated.",
+      "passwordReset": "Temporary password generated."
+    },
+    "account": {
+      "title": "Account and preferences",
+      "settings": "Account settings",
+      "changePassword": "Change password",
+      "passwordTitle": "Change password",
+      "passwordDescription": "Choose a password with 6 to 32 characters, including a letter and a number.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "The new passwords do not match.",
+      "passwordChanged": "Password updated successfully."
+    }
+  }
+}

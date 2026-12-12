@@ -1,0 +1,45 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix store: <http://example.org/store#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+store:ontology a owl:Ontology ;
+    rdfs:label "Store ontology"@en .
+
+store:Product a owl:Class ;
+    rdfs:label "Product"@en .
+
+store:Category a owl:Class ;
+    rdfs:label "Category"@en .
+
+store:ProductComponent a owl:Class ;
+    rdfs:label "Product component"@en .
+
+store:name a owl:DatatypeProperty ;
+    rdfs:label "Name"@en ;
+    rdfs:range xsd:string .
+
+store:price a owl:DatatypeProperty ;
+    rdfs:label "Price"@en ;
+    rdfs:range xsd:decimal .
+
+store:createdAt a owl:DatatypeProperty ;
+    rdfs:label "Created at"@en ;
+    rdfs:range xsd:dateTime .
+
+store:category a owl:ObjectProperty ;
+    rdfs:label "Category"@en ;
+    rdfs:range store:Category .
+
+store:components a owl:ObjectProperty ;
+    rdfs:label "Components"@en ;
+    rdfs:range store:ProductComponent .
+
+store:Hardware a owl:NamedIndividual, store:Category ;
+    store:name "Hardware" ;
+    rdfs:label "Hardware"@en .
+
+store:Software a owl:NamedIndividual, store:Category ;
+    store:name "Software" ;
+    rdfs:label "Software"@en .

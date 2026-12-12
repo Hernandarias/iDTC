@@ -1,0 +1,1050 @@
+{
+  "formKey": "program-create",
+  "name": "Alta de programa",
+  "targetClassIri": "urn:idtc:ontology:curso-dictado#Programa",
+  "operation": "CREATE",
+  "nodes": [
+    {
+      "key": "tab-program-general",
+      "type": "TAB",
+      "title": "Información general",
+      "icon": "description",
+      "children": [
+        {
+          "key": "section-program-identity",
+          "type": "SECTION",
+          "title": "Datos generales",
+          "children": [
+            {
+              "key": "program-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "titleTranslations": {
+                "es": "Nombre del programa",
+                "en": "Programme name",
+                "pt": "Nome do programa"
+              },
+              "descriptionTranslations": {
+                "es": "Usá el nombre institucional con el que se reconocerá el programa.",
+                "en": "Use the institutional name by which the programme will be identified.",
+                "pt": "Use o nome institucional pelo qual o programa será identificado."
+              },
+              "children": []
+            },
+            {
+              "key": "program-total-hours",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasTotal",
+              "title": "Carga horaria total",
+              "titleTranslations": {
+                "es": "Carga horaria total",
+                "en": "Total programme hours",
+                "pt": "Carga horária total"
+              },
+              "description": "Cantidad total de horas del programa; se utiliza para calcular los créditos.",
+              "descriptionTranslations": {
+                "es": "Cantidad total de horas del programa; se utiliza para calcular los créditos.",
+                "en": "Total programme hours used to calculate credits.",
+                "pt": "Carga horária total do programa; utilizada para calcular os créditos."
+              },
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              },
+              "children": []
+            },
+            {
+              "key": "program-credits",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneCreditos",
+              "titleTranslations": {
+                "es": "Créditos del programa",
+                "en": "Programme credits",
+                "pt": "Créditos do programa"
+              },
+              "title": "Créditos del programa",
+              "descriptionTranslations": {
+                "es": "Cantidad de créditos que otorga el programa.",
+                "en": "Number of credits awarded by the programme.",
+                "pt": "Quantidade de créditos concedidos pelo programa."
+              },
+              "children": [],
+              "readOnly": true,
+              "defaultExpression": {
+                "kind": "NUMERIC_OPERATION",
+                "sourcePropertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasTotal",
+                "operator": "DIVIDE",
+                "operandMode": "FIXED",
+                "operandValue": 15,
+                "roundingMode": "CEILING"
+              },
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              },
+              "description": "Cantidad de créditos que otorga el programa."
+            },
+            {
+              "key": "program-limited-enrollment",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cupo",
+              "defaultValue": false,
+              "titleTranslations": {
+                "es": "Cupo limitado",
+                "en": "Limited enrolment",
+                "pt": "Limite de vagas"
+              },
+              "title": "Cupo limitado",
+              "descriptionTranslations": {
+                "es": "Activá esta opción cuando exista una cantidad máxima de estudiantes.",
+                "en": "Enable this option when enrolment has a maximum number of students.",
+                "pt": "Ative esta opção quando houver uma quantidade máxima de estudantes."
+              },
+              "children": [],
+              "description": "Activá esta opción cuando exista una cantidad máxima de estudiantes.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-enrollment-limit",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadCupo",
+              "condition": {
+                "operator": "EQUALS",
+                "propertyIri": "urn:idtc:ontology:curso-dictado#cupo",
+                "value": true
+              },
+              "titleTranslations": {
+                "es": "Cantidad de cupos",
+                "en": "Enrolment capacity",
+                "pt": "Quantidade de vagas"
+              },
+              "title": "Cantidad de cupos",
+              "descriptionTranslations": {
+                "es": "Cantidad máxima de estudiantes admitidos.",
+                "en": "Maximum number of students admitted.",
+                "pt": "Quantidade máxima de estudantes admitidos."
+              },
+              "defaultValue": 1,
+              "children": [],
+              "description": "Cantidad máxima de estudiantes admitidos.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Datos generales",
+            "en": "General details",
+            "pt": "Dados gerais"
+          },
+          "descriptionTranslations": {
+            "es": "Información básica del programa.",
+            "en": "Basic programme information.",
+            "pt": "Informações básicas do programa."
+          },
+          "description": "Información básica del programa."
+        }
+      ],
+      "titleTranslations": {
+        "es": "Información general",
+        "en": "General information",
+        "pt": "Informações gerais"
+      },
+      "descriptionTranslations": {
+        "es": "Nombre, créditos y condiciones de cupo.",
+        "en": "Name, credits, and enrolment conditions.",
+        "pt": "Nome, créditos e condições de vagas."
+      },
+      "description": "Nombre, créditos y condiciones de cupo."
+    },
+    {
+      "key": "tab-program-organization",
+      "type": "TAB",
+      "title": "Datos institucionales",
+      "description": "Área de conocimiento y modalidad del programa.",
+      "icon": "account_tree",
+      "children": [
+        {
+          "key": "program-area",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#tieneAreaDeConocimiento",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "children": [
+            {
+              "key": "program-area-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "titleTranslations": {
+                "es": "Área de conocimiento",
+                "en": "Knowledge area",
+                "pt": "Área de conhecimento"
+              },
+              "title": "Área de conocimiento",
+              "descriptionTranslations": {
+                "es": "Nombre del área académica principal.",
+                "en": "Name of the main academic area.",
+                "pt": "Nome da área acadêmica principal."
+              },
+              "description": "Nombre del área académica principal.",
+              "layout": {
+                "desktop": 12,
+                "tablet": 12,
+                "mobile": 12
+              },
+              "children": []
+            },
+            {
+              "key": "program-area-subarea",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#subarea",
+              "titleTranslations": {
+                "es": "Subárea",
+                "en": "Subarea",
+                "pt": "Subárea"
+              },
+              "title": "Subárea",
+              "descriptionTranslations": {
+                "es": "Subárea de conocimiento correspondiente.",
+                "en": "Corresponding knowledge subarea.",
+                "pt": "Subárea de conhecimento correspondente."
+              },
+              "children": [],
+              "description": "Subárea de conocimiento correspondiente.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-area-specialization",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#especializacion",
+              "titleTranslations": {
+                "es": "Especialización",
+                "en": "Specialisation",
+                "pt": "Especialização"
+              },
+              "title": "Especialización",
+              "descriptionTranslations": {
+                "es": "Especialización dentro de la subárea.",
+                "en": "Specialisation within the subarea.",
+                "pt": "Especialização dentro da subárea."
+              },
+              "children": [],
+              "description": "Especialización dentro de la subárea.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Área de conocimiento",
+            "en": "Knowledge area",
+            "pt": "Área de conhecimento"
+          },
+          "title": "Área de conocimiento",
+          "descriptionTranslations": {
+            "es": "Ubicación académica principal del programa.",
+            "en": "Main academic area of the programme.",
+            "pt": "Localização acadêmica principal do programa."
+          },
+          "description": "Ubicación académica principal del programa.",
+          "itemLabel": "Área de conocimiento",
+          "itemLabelTranslations": {
+            "es": "Área de conocimiento",
+            "en": "Knowledge area",
+            "pt": "Área de conhecimento"
+          }
+        },
+        {
+          "key": "program-careers",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#seAsociaACarrera",
+          "renderMode": "CARDS",
+          "ownership": "OWNED",
+          "autoCreate": false,
+          "title": "Carreras universitarias asociadas",
+          "titleTranslations": {
+            "es": "Carreras universitarias asociadas",
+            "en": "Associated degree programmes",
+            "pt": "Cursos de graduação associados"
+          },
+          "description": "Agregá las carreras universitarias a las que se vincula este curso; escribí el nombre de cada carrera.",
+          "descriptionTranslations": {
+            "es": "Agregá las carreras universitarias a las que se vincula este curso; escribí el nombre de cada carrera.",
+            "en": "Add the university degrees associated with this course; enter the name of each degree.",
+            "pt": "Adicione os cursos universitários relacionados a esta disciplina; informe o nome de cada curso."
+          },
+          "itemLabel": "Carrera universitaria",
+          "itemLabelTranslations": {
+            "es": "Carrera universitaria",
+            "en": "Degree programme",
+            "pt": "Curso de graduação"
+          },
+          "children": [
+            {
+              "key": "program-career-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "title": "Nombre de la carrera",
+              "titleTranslations": {
+                "es": "Nombre de la carrera",
+                "en": "Programme name",
+                "pt": "Nome do curso"
+              },
+              "description": "Ingresá el nombre institucional de la carrera.",
+              "descriptionTranslations": {
+                "es": "Ingresá el nombre institucional de la carrera.",
+                "en": "Enter the official programme name.",
+                "pt": "Informe o nome institucional do curso."
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "key": "program-modality",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#conModalidadEnseñanza",
+          "ownership": "REFERENCE",
+          "catalogSource": "ONTOLOGY",
+          "titleTranslations": {
+            "es": "Modalidad de enseñanza",
+            "en": "Teaching modality",
+            "pt": "Modalidade de ensino"
+          },
+          "title": "Modalidad de enseñanza",
+          "descriptionTranslations": {
+            "es": "Seleccioná la modalidad prevista para el programa.",
+            "en": "Select the planned teaching modality.",
+            "pt": "Selecione a modalidade prevista para o programa."
+          },
+          "children": [],
+          "description": "Seleccioná la modalidad prevista para el programa.",
+          "itemLabel": "Modalidad",
+          "itemLabelTranslations": {
+            "es": "Modalidad",
+            "en": "Teaching modality",
+            "pt": "Modalidade"
+          }
+        }
+      ],
+      "titleTranslations": {
+        "es": "Datos institucionales",
+        "en": "Institutional data",
+        "pt": "Dados institucionais"
+      },
+      "descriptionTranslations": {
+        "es": "Área de conocimiento y modalidad del programa.",
+        "en": "Course knowledge area and teaching modality.",
+        "pt": "Área de conhecimento e modalidade do programa."
+      }
+    },
+    {
+      "key": "tab-program-pedagogy",
+      "type": "TAB",
+      "title": "Diseño pedagógico",
+      "icon": "psychology",
+      "children": [
+        {
+          "key": "program-objective",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#programaTieneObjetivo",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "children": [
+            {
+              "key": "program-objective-description",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#descripcion",
+              "titleTranslations": {
+                "es": "Descripción del objetivo",
+                "en": "Objective description",
+                "pt": "Descrição do objetivo"
+              },
+              "title": "Descripción del objetivo",
+              "descriptionTranslations": {
+                "es": "Describe el resultado formativo que se busca alcanzar.",
+                "en": "Describe the intended learning outcome.",
+                "pt": "Descreva o resultado formativo que se busca alcançar."
+              },
+              "children": [],
+              "description": "Describe el resultado formativo que se busca alcanzar."
+            },
+            {
+              "key": "program-system-objective-modified-at",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaModificacion",
+              "managedBySystem": true,
+              "systemExpression": {
+                "kind": "CURRENT_DATETIME"
+              },
+              "readOnly": true,
+              "hiddenWhenManaged": true,
+              "children": [],
+              "titleTranslations": {
+                "es": "Última actualización",
+                "en": "Last updated",
+                "pt": "Última atualização"
+              },
+              "descriptionTranslations": {
+                "es": "Fecha actualizada automáticamente por la aplicación.",
+                "en": "Date updated automatically by the application.",
+                "pt": "Data atualizada automaticamente pela aplicação."
+              },
+              "title": "Última actualización",
+              "description": "Fecha actualizada automáticamente por la aplicación."
+            }
+          ],
+          "titleTranslations": {
+            "es": "Objetivo del programa",
+            "en": "Course objective",
+            "pt": "Objetivo do programa"
+          },
+          "title": "Objetivo del programa",
+          "descriptionTranslations": {
+            "es": "Definí el resultado formativo principal del programa.",
+            "en": "Define the main learning outcome for the programme.",
+            "pt": "Defina o resultado formativo principal do programa."
+          },
+          "description": "Definí el resultado formativo principal del programa.",
+          "itemLabel": "Objetivo",
+          "itemLabelTranslations": {
+            "es": "Objetivo",
+            "en": "Objective",
+            "pt": "Objetivo"
+          }
+        },
+        {
+          "key": "program-approval",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#conFormaAprobacion",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "children": [
+            {
+              "key": "program-approval-exam",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#requiereExamen",
+              "defaultValue": false,
+              "titleTranslations": {
+                "es": "Requiere examen",
+                "en": "Requires exam",
+                "pt": "Exige exame"
+              },
+              "title": "Requiere examen",
+              "descriptionTranslations": {
+                "es": "Activá esta opción cuando la aprobación incluya una instancia de examen.",
+                "en": "Enable this option when approval includes an examination.",
+                "pt": "Ative esta opção quando a aprovação incluir uma instância de exame."
+              },
+              "children": [],
+              "description": "Activá esta opción cuando la aprobación incluya una instancia de examen.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-approval-exam-mode",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#modalidadExamen",
+              "condition": {
+                "operator": "EQUALS",
+                "propertyIri": "urn:idtc:ontology:curso-dictado#requiereExamen",
+                "value": true
+              },
+              "titleTranslations": {
+                "es": "Modalidad del examen",
+                "en": "Exam format",
+                "pt": "Modalidade do exame"
+              },
+              "title": "Modalidad del examen",
+              "descriptionTranslations": {
+                "es": "Seleccioná la modalidad cuando se requiere examen.",
+                "en": "Select the format when an exam is required.",
+                "pt": "Selecione a modalidade quando o exame for exigido."
+              },
+              "children": [],
+              "description": "Seleccioná la modalidad cuando se requiere examen.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-approval-no-exam",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tipoAprobacionSinExamen",
+              "condition": {
+                "operator": "EQUALS",
+                "propertyIri": "urn:idtc:ontology:curso-dictado#requiereExamen",
+                "value": false
+              },
+              "titleTranslations": {
+                "es": "Aprobación sin examen",
+                "en": "Approval without exam",
+                "pt": "Aprovação sem exame"
+              },
+              "title": "Aprobación sin examen",
+              "defaultValue": "Promedio",
+              "children": []
+            },
+            {
+              "key": "program-approval-grade",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nota",
+              "defaultValue": "Aceptable",
+              "titleTranslations": {
+                "es": "Calificación mínima",
+                "en": "Minimum passing grade",
+                "pt": "Nota mínima"
+              },
+              "title": "Calificación mínima",
+              "descriptionTranslations": {
+                "es": "Elegí una calificación de la escala conceptual vigente de Udelar. El valor inicial es Aceptable.",
+                "en": "Choose a grade from the current Udelar conceptual scale. The initial value is Acceptable.",
+                "pt": "Escolha uma nota da escala conceitual vigente da Udelar. O valor inicial é Aceitável."
+              },
+              "children": [],
+              "description": "Elegí una calificación de la escala conceptual vigente de Udelar. El valor inicial es Aceptable.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-approval-percentage",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#porcentaje",
+              "titleTranslations": {
+                "es": "Porcentaje de exoneración",
+                "en": "Exemption percentage",
+                "pt": "Percentual de dispensa"
+              },
+              "title": "Porcentaje de exoneración",
+              "descriptionTranslations": {
+                "es": "Porcentaje mínimo requerido para exonerar.",
+                "en": "Minimum percentage required for exemption.",
+                "pt": "Percentual mínimo exigido para dispensa."
+              },
+              "children": [],
+              "description": "Porcentaje mínimo requerido para exonerar.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Forma de aprobación",
+            "en": "Approval method",
+            "pt": "Forma de aprovação"
+          },
+          "title": "Forma de aprobación",
+          "descriptionTranslations": {
+            "es": "Elegí el tipo de aprobación. Con exoneración y Sin exoneración determinan qué datos corresponde completar.",
+            "en": "Choose the approval type. With or without exemption determines which details apply.",
+            "pt": "Escolha o tipo de aprovação. Com ou sem dispensa determina quais informações preencher."
+          },
+          "description": "Elegí el tipo de aprobación. Con exoneración y Sin exoneración determinan qué datos corresponde completar.",
+          "itemLabel": "Forma de aprobación",
+          "itemLabelTranslations": {
+            "es": "Forma de aprobación",
+            "en": "Approval method",
+            "pt": "Forma de aprovação"
+          }
+        },
+        {
+          "key": "program-framework",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#programaTieneMarcoPedagogico",
+          "renderMode": "Inline",
+          "ownership": "OWNED",
+          "autoCreate": true,
+          "recommendation": {
+            "strategy": "ONTOLOGY_SIMILARITY",
+            "targetClassIri": "urn:idtc:ontology:curso-dictado#MarcoPedagogico",
+            "autoApply": false,
+            "allowManualOverride": false
+          },
+          "children": [
+            {
+              "key": "program-framework-centrality",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#centralidadDe",
+              "titleTranslations": {
+                "es": "Foco principal",
+                "en": "Main focus",
+                "pt": "Foco principal"
+              },
+              "title": "Foco principal",
+              "descriptionTranslations": {
+                "es": "Seleccioná una o más dimensiones que la propuesta prioriza.",
+                "en": "Select one or more dimensions prioritised by the proposal.",
+                "pt": "Selecione uma ou mais dimensões que a proposta prioriza."
+              },
+              "children": [],
+              "description": "Seleccioná una o más dimensiones que la propuesta prioriza.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-framework-student",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#centralidadEstudiante",
+              "titleTranslations": {
+                "es": "Centralidad del estudiante",
+                "en": "Student centrality",
+                "pt": "Centralidade do estudante"
+              },
+              "title": "Centralidad del estudiante",
+              "descriptionTranslations": {
+                "es": "Agencia del estudiantado: su toma de decisiones, su autorregulación, su propósito y su participación en la evaluación. Tiene implicancias en el diseño de actividades.",
+                "en": "Student agency: decision-making, self-regulation, purpose, and participation in assessment. It has implications for activity design.",
+                "pt": "Agência dos estudantes: tomada de decisões, autorregulação, propósito e participação na avaliação. Tem implicações no desenho das atividades."
+              },
+              "children": [],
+              "description": "Agencia del estudiantado: su toma de decisiones, su autorregulación, su propósito y su participación en la evaluación. Tiene implicancias en el diseño de actividades.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-framework-interaction",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#interaccionSocial",
+              "titleTranslations": {
+                "es": "Interacción social",
+                "en": "Social interaction",
+                "pt": "Interação social"
+              },
+              "title": "Interacción social",
+              "descriptionTranslations": {
+                "es": "Indicá el nivel de trabajo colaborativo e interacción social.",
+                "en": "Indicate the level of collaborative work and social interaction.",
+                "pt": "Indique o nível de trabalho colaborativo e interação social."
+              },
+              "children": [],
+              "description": "Indicá el nivel de trabajo colaborativo e interacción social.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-framework-technology",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tecnologiaDigital",
+              "titleTranslations": {
+                "es": "Uso de tecnología digital",
+                "en": "Digital technology use",
+                "pt": "Uso de tecnologia digital"
+              },
+              "title": "Uso de tecnología digital",
+              "descriptionTranslations": {
+                "es": "Seleccioná el nivel de integración de tecnología digital.",
+                "en": "Select the level of digital technology integration.",
+                "pt": "Selecione o nível de integração de tecnologia digital."
+              },
+              "children": [],
+              "description": "Seleccioná el nivel de integración de tecnología digital.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-framework-role",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#rolDocente",
+              "titleTranslations": {
+                "es": "Rol docente",
+                "en": "Teacher role",
+                "pt": "Papel docente"
+              },
+              "title": "Rol docente",
+              "descriptionTranslations": {
+                "es": "Seleccioná las funciones que predominan en la propuesta. Un mismo equipo docente puede cumplir varias.",
+                "en": "Select the predominant functions in the proposal. A teaching team can fulfil several.",
+                "pt": "Selecione as funções predominantes na proposta. Uma equipe docente pode exercer várias."
+              },
+              "children": [],
+              "description": "Seleccioná las funciones que predominan en la propuesta. Un mismo equipo docente puede cumplir varias.",
+              "layout": {
+                "desktop": 12,
+                "tablet": 12,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-system-framework-modified-at",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#fechaModificacion",
+              "managedBySystem": true,
+              "systemExpression": {
+                "kind": "CURRENT_DATETIME"
+              },
+              "readOnly": true,
+              "hiddenWhenManaged": true,
+              "children": [],
+              "titleTranslations": {
+                "es": "Última actualización",
+                "en": "Last updated",
+                "pt": "Última atualização"
+              },
+              "descriptionTranslations": {
+                "es": "La aplicación actualiza esta fecha automáticamente.",
+                "en": "The application updates this date automatically.",
+                "pt": "A aplicação atualiza esta data automaticamente."
+              },
+              "title": "Última actualización",
+              "description": "La aplicación actualiza esta fecha automáticamente."
+            }
+          ],
+          "titleTranslations": {
+            "es": "Pautas para elaborar el marco pedagógico",
+            "en": "Guidelines for developing the pedagogical framework",
+            "pt": "Orientações para elaborar o modelo pedagógico"
+          },
+          "title": "Pautas para elaborar el marco pedagógico",
+          "descriptionTranslations": {
+            "es": "Definí tu perfil pedagógico y comparalo de forma orientativa con los marcos de referencia.",
+            "en": "Define your pedagogical profile and compare it with the reference frameworks.",
+            "pt": "Defina seu perfil pedagógico e compare-o de forma orientativa com os modelos de referência."
+          },
+          "description": "Definí tu perfil pedagógico y comparalo de forma orientativa con los marcos de referencia.",
+          "itemLabel": "Marco pedagógico",
+          "itemLabelTranslations": {
+            "es": "Marco pedagógico",
+            "en": "Pedagogical framework",
+            "pt": "Modelo pedagógico"
+          }
+        }
+      ],
+      "titleTranslations": {
+        "es": "Diseño pedagógico",
+        "en": "Pedagogical design",
+        "pt": "Projeto pedagógico"
+      },
+      "descriptionTranslations": {
+        "es": "Objetivos, aprobación y pautas para elaborar el marco pedagógico.",
+        "en": "Objectives, approval and guidelines for developing the pedagogical framework.",
+        "pt": "Objetivos, aprovação e orientações para elaborar o modelo pedagógico."
+      },
+      "description": "Objetivos, aprobación y pautas para elaborar el marco pedagógico."
+    },
+    {
+      "key": "tab-program-contents",
+      "type": "TAB",
+      "title": "Contenidos",
+      "icon": "view_list",
+      "children": [
+        {
+          "key": "program-contents",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#programaTieneContenido",
+          "renderMode": "Cards",
+          "ownership": "OWNED",
+          "children": [
+            {
+              "key": "program-content-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "titleTranslations": {
+                "es": "Nombre del contenido",
+                "en": "Content name",
+                "pt": "Nome do conteúdo"
+              },
+              "title": "Nombre del contenido",
+              "children": []
+            },
+            {
+              "key": "program-content-description",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#descripcion",
+              "titleTranslations": {
+                "es": "Descripción",
+                "en": "Description",
+                "pt": "Descrição"
+              },
+              "title": "Descripción",
+              "descriptionTranslations": {
+                "es": "Si es un tema, podés listar los subtemas que vas a trabajar. Si es una competencia, precisá qué debería poder hacer el estudiantado.",
+                "en": "For a topic, you can list the subtopics you will cover. For a competence, specify what students should be able to do.",
+                "pt": "Se for um tema, você pode listar os subtópicos abordados. Se for uma competência, indique o que os estudantes devem ser capazes de fazer."
+              },
+              "children": [],
+              "description": "Si es un tema, podés listar los subtemas que vas a trabajar. Si es una competencia, precisá qué debería poder hacer el estudiantado."
+            },
+            {
+              "key": "program-content-class-hours",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasClase",
+              "titleTranslations": {
+                "es": "Horas de clase",
+                "en": "Class hours",
+                "pt": "Horas de aula"
+              },
+              "title": "Horas de clase",
+              "descriptionTranslations": {
+                "es": "Horas previstas de trabajo en clase.",
+                "en": "Planned in-class hours.",
+                "pt": "Horas previstas de atividades em aula."
+              },
+              "children": [],
+              "description": "Horas previstas de trabajo en clase.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            },
+            {
+              "key": "program-content-study-hours",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#cantidadHorasEstudioPersonal",
+              "titleTranslations": {
+                "es": "Horas de estudio personal",
+                "en": "Independent study hours",
+                "pt": "Horas de estudo individual"
+              },
+              "title": "Horas de estudio personal",
+              "descriptionTranslations": {
+                "es": "Horas estimadas de trabajo autónomo.",
+                "en": "Estimated independent study hours.",
+                "pt": "Horas estimadas de estudo autônomo."
+              },
+              "children": [],
+              "description": "Horas estimadas de trabajo autónomo.",
+              "layout": {
+                "desktop": 6,
+                "tablet": 6,
+                "mobile": 12
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Contenidos del programa",
+            "en": "Course contents",
+            "pt": "Conteúdos do programa"
+          },
+          "title": "Contenidos del programa",
+          "descriptionTranslations": {
+            "es": "Ingresa los contenidos",
+            "en": "Enter the contents",
+            "pt": "Informe os conteúdos"
+          },
+          "description": "Ingresa los contenidos",
+          "itemLabel": "Contenido",
+          "itemLabelTranslations": {
+            "es": "Contenido",
+            "en": "Content item",
+            "pt": "Conteúdo"
+          }
+        }
+      ],
+      "titleTranslations": {
+        "es": "Contenidos",
+        "en": "Contents",
+        "pt": "Conteúdos"
+      },
+      "descriptionTranslations": {
+        "es": "Contenidos y carga horaria prevista.",
+        "en": "Contents and planned workload.",
+        "pt": "Conteúdos e carga horária prevista."
+      },
+      "description": "Contenidos y carga horaria prevista."
+    },
+    {
+      "key": "tab-program-resources",
+      "type": "TAB",
+      "title": "Recursos",
+      "icon": "library_books",
+      "children": [
+        {
+          "key": "program-resources",
+          "type": "RELATION",
+          "propertyIri": "urn:idtc:ontology:curso-dictado#programaTieneRecurso",
+          "renderMode": "Cards",
+          "ownership": "OWNED",
+          "children": [
+            {
+              "key": "program-resource-name",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#nombre",
+              "children": [],
+              "titleTranslations": {
+                "es": "Nombre del recurso",
+                "en": "Resource name",
+                "pt": "Nome do recurso"
+              },
+              "descriptionTranslations": {
+                "es": "Ingresá un nombre que permita identificar el recurso.",
+                "en": "Enter a name that identifies the resource.",
+                "pt": "Informe um nome que permita identificar o recurso."
+              },
+              "title": "Nombre del recurso",
+              "description": "Ingresá un nombre que permita identificar el recurso."
+            },
+            {
+              "key": "program-resource-bibliography-authors",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#autorBibliografia",
+              "children": [],
+              "title": "Autoría",
+              "titleTranslations": {
+                "es": "Autoría",
+                "en": "Authors",
+                "pt": "Autoria"
+              },
+              "condition": {
+                "operator": "CLASS_EQUALS",
+                "value": "urn:idtc:ontology:curso-dictado#Bibliografia"
+              }
+            },
+            {
+              "key": "program-resource-comment",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#comentario",
+              "children": [],
+              "titleTranslations": {
+                "es": "Descripción o comentario",
+                "en": "Description or comment",
+                "pt": "Descrição ou comentário"
+              },
+              "descriptionTranslations": {
+                "es": "Agregá una breve explicación sobre el uso del recurso.",
+                "en": "Add a brief explanation of how the resource is used.",
+                "pt": "Adicione uma breve explicação sobre o uso do recurso."
+              },
+              "title": "Descripción o comentario",
+              "description": "Agregá una breve explicación sobre el uso del recurso."
+            },
+            {
+              "key": "program-resource-bibliography-type",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tipoBibliografia",
+              "children": [],
+              "titleTranslations": {
+                "es": "Tipo de bibliografía",
+                "en": "Bibliography type",
+                "pt": "Tipo de bibliografia"
+              },
+              "descriptionTranslations": {
+                "es": "Indicá si la bibliografía es obligatoria o recomendada.",
+                "en": "Indicate whether the bibliography is required or recommended.",
+                "pt": "Indique se a bibliografia é obrigatória ou recomendada."
+              },
+              "title": "Tipo de bibliografía",
+              "description": "Indicá si la bibliografía es obligatoria o recomendada.",
+              "condition": {
+                "operator": "CLASS_EQUALS",
+                "value": "urn:idtc:ontology:curso-dictado#Bibliografia"
+              }
+            },
+            {
+              "key": "program-resource-link",
+              "type": "PROPERTY",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#tieneEnlace",
+              "children": [],
+              "titleTranslations": {
+                "es": "Enlace",
+                "en": "Link",
+                "pt": "Link"
+              },
+              "descriptionTranslations": {
+                "es": "Enlace opcional al recurso.",
+                "en": "Optional link to the resource.",
+                "pt": "Link opcional para o recurso."
+              },
+              "title": "Enlace",
+              "description": "Enlace opcional al recurso."
+            },
+            {
+              "key": "program-resource-contents",
+              "type": "RELATION",
+              "propertyIri": "urn:idtc:ontology:curso-dictado#seAsocia",
+              "ownership": "REFERENCE",
+              "catalogSource": "AGGREGATE",
+              "children": [],
+              "titleTranslations": {
+                "es": "Contenidos relacionados",
+                "en": "Related contents",
+                "pt": "Conteúdos relacionados"
+              },
+              "descriptionTranslations": {
+                "es": "Asociá el recurso a uno o más contenidos. Primero agregá contenidos en la pestaña Contenidos para que aparezcan como opciones.",
+                "en": "Associate the resource with one or more content items. First add content in the Contents tab so it becomes available here.",
+                "pt": "Associe o recurso a um ou mais conteúdos. Primeiro adicione conteúdos na aba Conteúdos para que apareçam como opções."
+              },
+              "title": "Contenidos relacionados",
+              "description": "Asociá el recurso a uno o más contenidos. Primero agregá contenidos en la pestaña Contenidos para que aparezcan como opciones.",
+              "itemLabel": "Contenido relacionado",
+              "itemLabelTranslations": {
+                "es": "Contenido relacionado",
+                "en": "Related content",
+                "pt": "Conteúdo relacionado"
+              }
+            }
+          ],
+          "titleTranslations": {
+            "es": "Bibliografía y recursos",
+            "en": "Bibliography and resources",
+            "pt": "Bibliografia e recursos"
+          },
+          "descriptionTranslations": {
+            "es": "Recuerda que puedes buscar recursos educativos abiertos en [Colibrí](https://www.colibri.udelar.edu.uy/) u [OpenUdelar](https://openudelar.udelar.edu.uy/), también recuerda revisar la licencia antes de reutilizarlos.",
+            "en": "Remember that you can search for open educational resources in [Colibrí](https://www.colibri.udelar.edu.uy/) or [OpenUdelar](https://openudelar.udelar.edu.uy/), and remember to check the license before reusing them.",
+            "pt": "Lembre-se de que você pode buscar recursos educacionais abertos no [Colibrí](https://www.colibri.udelar.edu.uy/) ou no [OpenUdelar](https://openudelar.udelar.edu.uy/), e também verifique a licença antes de reutilizá-los."
+          },
+          "title": "Bibliografía y recursos",
+          "description": "Recuerda que puedes buscar recursos educativos abiertos en [Colibrí](https://www.colibri.udelar.edu.uy/) u [OpenUdelar](https://openudelar.udelar.edu.uy/), también recuerda revisar la licencia antes de reutilizarlos.",
+          "itemLabel": "Recurso",
+          "itemLabelTranslations": {
+            "es": "Recurso",
+            "en": "Resource",
+            "pt": "Recurso"
+          }
+        }
+      ],
+      "titleTranslations": {
+        "es": "Recursos",
+        "en": "Resources",
+        "pt": "Recursos"
+      },
+      "descriptionTranslations": {
+        "es": "Bibliografía y recursos educativos del programa.",
+        "en": "Programme bibliography and learning resources.",
+        "pt": "Bibliografia e recursos educacionais do programa."
+      },
+      "description": "Bibliografía y recursos educativos del programa."
+    }
+  ]
+}

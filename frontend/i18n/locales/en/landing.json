@@ -1,0 +1,48 @@
+{
+  "help": "Help",
+  "openApp": "Open iDTC",
+  "projectName": "Intelligent Diseña Tu Curso",
+  "headline": "Design your course.",
+  "headlineAccent": "Support its delivery.",
+  "description": "iDTC connects your course syllabus, the plan for each term, and what happens as you teach. Work with your team and ask the assistant questions in the context of your course.",
+  "manualAction": "Explore the guide",
+  "flowTitle": "The course workflow",
+  "program": {
+    "label": "Syllabus",
+    "description": "Define objectives, content, and assessment."
+  },
+  "planning": {
+    "label": "Planning",
+    "description": "Organize the course design for a term."
+  },
+  "development": {
+    "label": "Course delivery",
+    "description": "Follow a specific offering and record its changes."
+  },
+  "manualTitle": "Teacher guide",
+  "manualDescription": "Search for a task or choose a chapter to see what you can do.",
+  "manualLanguage": "Guide in Spanish",
+  "searchLabel": "Search the guide",
+  "chapters": "Guide chapters",
+  "manualOverview": "Overview",
+  "manualTasks": "Tasks in this chapter",
+  "manualBack": "Back to {chapter}",
+  "manualLocation": "Where to find it",
+  "manualLocationCapture": "Open reference screenshot",
+  "manualCapture": "Open full-size screenshot",
+  "searchResults": "Search results",
+  "searchEmpty": "No matches for “{query}”. Try another word.",
+  "about": {
+    "title": "About the project",
+    "origin": "iDTC is a Computer Engineering capstone project at the Faculty of Engineering, Universidad de la República. It builds on Diseña Tu Curso (2023) and helps teaching teams carry what they learn from one course offering to the next.",
+    "purposeTitle": "From planning to course monitoring",
+    "purpose": "Each course offering starts with a plan. While teaching, you can log changes, revise the course design, and review data imported from EVA/Moodle. The assistant can help you review activities and assessments using course sources. Teaching teams make the pedagogical decisions.",
+    "manualLink": "Go to the teacher guide",
+    "team": "Project team",
+    "authors": "Authors",
+    "supervisor": "Supervisor",
+    "coSupervisor": "Co-supervisor",
+    "teachingExpert": "Teaching expert"
+  },
+  "projectCredit": "Faculty of Engineering · Universidad de la República"
+}

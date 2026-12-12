@@ -1,0 +1,1127 @@
+@prefix idtc: <urn:idtc:ontology:curso-dictado#> .
+@prefix idtcsh: <urn:idtc:shapes:curso-dictado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:idtc:shapes:curso-dictado> a owl:Ontology ;
+    rdfs:label "iDTC SHACL rules"@en,
+        "Reglas SHACL"@es,
+        "Regras SHACL"@pt ;
+    rdfs:comment "iDTC model."@en,
+        "Modelo iDTC."@es,
+        "Modelo iDTC."@pt ;
+    owl:versionInfo "1.0.0" .
+
+idtcsh:AreaDeConocimientoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Área de conocimiento"@es,
+               "Regras para Área de conocimiento"@pt ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Enter the knowledge area name."@en,
+                "Ingresá el nombre del área de conocimiento."@es,
+                "Insira o nome da área de conhecimento."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:nombre ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Área de conocimiento» must have exactly 1 value for «subárea»."@en,
+                "Cada instancia de «Área de conocimiento» debe tener exactamente 1 valor para «subárea»."@es,
+                "Cada instância de «Área de conocimiento» deve ter exatamente 1 valor para «subárea»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:subarea ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Área de conocimiento» must have exactly 1 value for «especialización»."@en,
+                "Cada instancia de «Área de conocimiento» debe tener exactamente 1 valor para «especialización»."@es,
+                "Cada instância de «Área de conocimiento» deve ter exatamente 1 valor para «especialización»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:especializacion ] ;
+    sh:targetClass idtc:AreaDeConocimiento .
+
+idtcsh:BibliografiaShape a sh:NodeShape ;
+    rdfs:label "Reglas para Bibliografía"@es,
+               "Regras para Bibliografía"@pt ;
+    sh:and ( [ sh:maxCount 1 ;
+                sh:message "Each instance of «Bibliografía» must have exactly 1 value for «tipo bibliografía»."@en,
+                    "Cada instancia de «Bibliografía» debe tener exactamente 1 valor para «tipo bibliografía»."@es,
+                    "Cada instância de «Bibliografía» deve ter exatamente 1 valor para «tipo bibliografía»."@pt ;
+                sh:minCount 1 ;
+                sh:path idtc:tipoBibliografia ] ) ;
+    sh:message "Each instance of «Bibliography» must satisfy the constraints defined for its type."@en,
+        "Cada instancia de «Bibliografía» debe cumplir las restricciones definidas para su tipo."@es,
+        "Cada instância de «Bibliografía» deve atender às restrições definidas para o seu tipo."@pt ;
+    sh:property [ sh:path idtc:autorBibliografia ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:targetClass idtc:Bibliografia .
+
+idtcsh:CaracterizacionPedagogicaActividadShape a sh:NodeShape ;
+    rdfs:label "Reglas para Caracterización pedagógica de actividad"@es,
+               "Regras para Caracterización pedagógica de actividad"@pt ;
+    sh:property [ sh:path idtc:rolDocente ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:in idtcsh:RolCatalizador ] ;
+    sh:and ( [ sh:message "Each instance of «Caracterización pedagógica de actividad» must satisfy at least one of the following alternatives: include the value «Alta» for «interacción social»; or include the value «Baja» for «interacción social»; or include the value «Media» for «interacción social»."@en,
+                    "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir al menos una de estas alternativas: incluir el valor «Alta» en «interacción social»; o incluir el valor «Baja» en «interacción social»; o incluir el valor «Media» en «interacción social»."@es,
+                    "Cada instância de «Caracterización pedagógica de actividad» deve atender a pelo menos uma destas alternativas: incluir o valor «Alta» em «interacción social»; ou incluir o valor «Baja» em «interacción social»; ou incluir o valor «Media» em «interacción social»."@pt ;
+                sh:or ( [ sh:property [ sh:hasValue "Alta" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Alta» for «interacción social»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Alta» en «interacción social»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Alta» em «interacción social»."@pt ;
+                                    sh:path idtc:interaccionSocial ] ] [ sh:property [ sh:hasValue "Baja" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Baja» for «interacción social»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Baja» en «interacción social»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Baja» em «interacción social»."@pt ;
+                                    sh:path idtc:interaccionSocial ] ] [ sh:property [ sh:hasValue "Media" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Media» for «interacción social»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Media» en «interacción social»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Media» em «interacción social»."@pt ;
+                                    sh:path idtc:interaccionSocial ] ] ) ] [ sh:property [ sh:maxCount 1 ;
+                        sh:message "Each instance of «Caracterización pedagógica de actividad» must have exactly 1 value for «interacción social»."@en,
+                            "Cada instancia de «Caracterización pedagógica de actividad» debe tener exactamente 1 valor para «interacción social»."@es,
+                            "Cada instância de «Caracterización pedagógica de actividad» deve ter exatamente 1 valor para «interacción social»."@pt ;
+                        sh:minCount 1 ;
+                        sh:path idtc:interaccionSocial ] ] ),
+        ( [ sh:message "Each instance of «Caracterización pedagógica de actividad» must satisfy at least one of the following alternatives: include the value «Alta» for «tecnología digital»; or include the value «Baja» for «tecnología digital»; or include the value «Media» for «tecnología digital»."@en,
+                    "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir al menos una de estas alternativas: incluir el valor «Alta» en «tecnología digital»; o incluir el valor «Baja» en «tecnología digital»; o incluir el valor «Media» en «tecnología digital»."@es,
+                    "Cada instância de «Caracterización pedagógica de actividad» deve atender a pelo menos uma destas alternativas: incluir o valor «Alta» em «tecnología digital»; ou incluir o valor «Baja» em «tecnología digital»; ou incluir o valor «Media» em «tecnología digital»."@pt ;
+                sh:or ( [ sh:property [ sh:hasValue "Alta" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Alta» for «tecnología digital»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Alta» en «tecnología digital»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Alta» em «tecnología digital»."@pt ;
+                                    sh:path idtc:tecnologiaDigital ] ] [ sh:property [ sh:hasValue "Baja" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Baja» for «tecnología digital»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Baja» en «tecnología digital»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Baja» em «tecnología digital»."@pt ;
+                                    sh:path idtc:tecnologiaDigital ] ] [ sh:property [ sh:hasValue "Media" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Media» for «tecnología digital»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Media» en «tecnología digital»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Media» em «tecnología digital»."@pt ;
+                                    sh:path idtc:tecnologiaDigital ] ] ) ] [ sh:property [ sh:maxCount 1 ;
+                        sh:message "Each instance of «Caracterización pedagógica de actividad» must have exactly 1 value for «tecnología digital»."@en,
+                            "Cada instancia de «Caracterización pedagógica de actividad» debe tener exactamente 1 valor para «tecnología digital»."@es,
+                            "Cada instância de «Caracterización pedagógica de actividad» deve ter exatamente 1 valor para «tecnología digital»."@pt ;
+                        sh:minCount 1 ;
+                        sh:path idtc:tecnologiaDigital ] ] ),
+        ( [ sh:message "Each instance of «Caracterización pedagógica de actividad» must satisfy at least one of the following alternatives: include the value «Alta» for «centralidad estudiante»; or include the value «Baja» for «centralidad estudiante»; or include the value «Media» for «centralidad estudiante»."@en,
+                    "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir al menos una de estas alternativas: incluir el valor «Alta» en «centralidad estudiante»; o incluir el valor «Baja» en «centralidad estudiante»; o incluir el valor «Media» en «centralidad estudiante»."@es,
+                    "Cada instância de «Caracterización pedagógica de actividad» deve atender a pelo menos uma destas alternativas: incluir o valor «Alta» em «centralidad estudiante»; ou incluir o valor «Baja» em «centralidad estudiante»; ou incluir o valor «Media» em «centralidad estudiante»."@pt ;
+                sh:or ( [ sh:property [ sh:hasValue "Alta" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Alta» for «centralidad estudiante»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Alta» en «centralidad estudiante»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Alta» em «centralidad estudiante»."@pt ;
+                                    sh:path idtc:centralidadEstudiante ] ] [ sh:property [ sh:hasValue "Baja" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Baja» for «centralidad estudiante»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Baja» en «centralidad estudiante»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Baja» em «centralidad estudiante»."@pt ;
+                                    sh:path idtc:centralidadEstudiante ] ] [ sh:property [ sh:hasValue "Media" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Media» for «centralidad estudiante»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Media» en «centralidad estudiante»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Media» em «centralidad estudiante»."@pt ;
+                                    sh:path idtc:centralidadEstudiante ] ] ) ] [ sh:property [ sh:maxCount 1 ;
+                        sh:message "Each instance of «Caracterización pedagógica de actividad» must have exactly 1 value for «centralidad estudiante»."@en,
+                            "Cada instancia de «Caracterización pedagógica de actividad» debe tener exactamente 1 valor para «centralidad estudiante»."@es,
+                            "Cada instância de «Caracterización pedagógica de actividad» deve ter exatamente 1 valor para «centralidad estudiante»."@pt ;
+                        sh:minCount 1 ;
+                        sh:path idtc:centralidadEstudiante ] ] ),
+        ( [ sh:message "Each instance of «Caracterización pedagógica de actividad» must satisfy at least one of the following alternatives: include the value «Competencias» for «centralidad de»; or include the value «Contenidos» for «centralidad de»; or include the value «Habilidades» for «centralidad de»."@en,
+                    "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir al menos una de estas alternativas: incluir el valor «Competencias» en «centralidad de»; o incluir el valor «Contenidos» en «centralidad de»; o incluir el valor «Habilidades» en «centralidad de»."@es,
+                    "Cada instância de «Caracterización pedagógica de actividad» deve atender a pelo menos uma destas alternativas: incluir o valor «Competencias» em «centralidad de»; ou incluir o valor «Contenidos» em «centralidad de»; ou incluir o valor «Habilidades» em «centralidad de»."@pt ;
+                sh:or ( [ sh:property [ sh:hasValue "Competencias" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Competencias» for «centralidad de»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Competencias» en «centralidad de»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Competencias» em «centralidad de»."@pt ;
+                                    sh:path idtc:centralidadDe ] ] [ sh:property [ sh:hasValue "Contenidos" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Contenidos» for «centralidad de»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Contenidos» en «centralidad de»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Contenidos» em «centralidad de»."@pt ;
+                                    sh:path idtc:centralidadDe ] ] [ sh:property [ sh:hasValue "Habilidades" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Habilidades» for «centralidad de»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Habilidades» en «centralidad de»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Habilidades» em «centralidad de»."@pt ;
+                                    sh:path idtc:centralidadDe ] ] ) ] [ sh:property [ sh:maxCount 1 ;
+                        sh:message "Each instance of «Caracterización pedagógica de actividad» must have exactly 1 value for «centralidad de»."@en,
+                            "Cada instancia de «Caracterización pedagógica de actividad» debe tener exactamente 1 valor para «centralidad de»."@es,
+                            "Cada instância de «Caracterización pedagógica de actividad» deve ter exatamente 1 valor para «centralidad de»."@pt ;
+                        sh:minCount 1 ;
+                        sh:path idtc:centralidadDe ] ] ),
+        ( [ sh:message "Each instance of «Caracterización pedagógica de actividad» must satisfy at least one of the following alternatives: include the value «Alta» for «inclusión y diversidad»; or include the value «Baja» for «inclusión y diversidad»; or include the value «Media» for «inclusión y diversidad»."@en,
+                    "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir al menos una de estas alternativas: incluir el valor «Alta» en «inclusión y diversidad»; o incluir el valor «Baja» en «inclusión y diversidad»; o incluir el valor «Media» en «inclusión y diversidad»."@es,
+                    "Cada instância de «Caracterización pedagógica de actividad» deve atender a pelo menos uma destas alternativas: incluir o valor «Alta» em «inclusión y diversidad»; ou incluir o valor «Baja» em «inclusión y diversidad»; ou incluir o valor «Media» em «inclusión y diversidad»."@pt ;
+                sh:or ( [ sh:property [ sh:hasValue "Alta" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Alta» for «inclusión y diversidad»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Alta» en «inclusión y diversidad»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Alta» em «inclusión y diversidad»."@pt ;
+                                    sh:path idtc:inclusionYDiversidad ] ] [ sh:property [ sh:hasValue "Baja" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Baja» for «inclusión y diversidad»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Baja» en «inclusión y diversidad»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Baja» em «inclusión y diversidad»."@pt ;
+                                    sh:path idtc:inclusionYDiversidad ] ] [ sh:property [ sh:hasValue "Media" ;
+                                    sh:message "Each instance of «Caracterización pedagógica de actividad» must include the value «Media» for «inclusión y diversidad»."@en,
+                                        "Cada instancia de «Caracterización pedagógica de actividad» debe incluir el valor «Media» en «inclusión y diversidad»."@es,
+                                        "Cada instância de «Caracterización pedagógica de actividad» deve incluir o valor «Media» em «inclusión y diversidad»."@pt ;
+                                    sh:path idtc:inclusionYDiversidad ] ] ) ] [ sh:property [ sh:maxCount 1 ;
+                        sh:message "Each instance of «Caracterización pedagógica de actividad» must have exactly 1 value for «inclusión y diversidad»."@en,
+                            "Cada instancia de «Caracterización pedagógica de actividad» debe tener exactamente 1 valor para «inclusión y diversidad»."@es,
+                            "Cada instância de «Caracterización pedagógica de actividad» deve ter exatamente 1 valor para «inclusión y diversidad»."@pt ;
+                        sh:minCount 1 ;
+                        sh:path idtc:inclusionYDiversidad ] ] ) ;
+    sh:message "Each instance of «Pedagogical characterization of activity» must satisfy the defined pedagogical combinations."@en,
+        "Cada instancia de «Caracterización pedagógica de actividad» debe cumplir las combinaciones pedagógicas definidas."@es,
+        "Cada instância de «Caracterización pedagógica de actividad» deve atender às combinações pedagógicas definidas."@pt ;
+    sh:targetClass idtc:CaracterizacionPedagogicaActividad .
+
+idtcsh:CarreraShape a sh:NodeShape ;
+    rdfs:label "Reglas para Carrera"@es,
+               "Regras para Carrera"@pt ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Enter the programme name."@en,
+                "Indicá el nombre de la carrera."@es,
+                "Indique o nome do curso."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ] ;
+    sh:targetClass idtc:Carrera .
+
+idtcsh:ConExoneracionShape a sh:NodeShape ;
+    rdfs:label "Reglas para Con exoneración"@es,
+               "Regras para Con exoneración"@pt ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 100 ;
+            sh:message "Enter one exemption percentage between 0 and 100; decimal values are allowed."@en,
+                "Ingresá un porcentaje de exoneración entre 0 y 100; se permiten valores decimales."@es,
+                "Insira um percentual de dispensa entre 0 e 100; são permitidos valores decimais."@pt ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path idtc:porcentaje ],
+        [ sh:in ( "Muy insuficiente" "Insuficiente" "Aceptable" "Bueno" "Muy bueno" "Excelente" ) ;
+            sh:maxCount 1 ;
+            sh:message "Choose one grade from the current Udelar conceptual scale."@en,
+                "Elegí una calificación de la escala conceptual vigente de Udelar."@es,
+                "Escolha uma nota da escala conceitual vigente da Udelar."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nota ] ;
+    sh:targetClass idtc:ConExoneracion .
+
+idtcsh:ContenidoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Contenido"@es,
+               "Regras para Contenido"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Contenido» must have exactly 1 value for «nombre»."@en,
+                "Cada instancia de «Contenido» debe tener exactamente 1 valor para «nombre»."@es,
+                "Cada instância de «Contenido» deve ter exatamente 1 valor para «nombre»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:minInclusive 1 ;
+            sh:message "Each instance of «Contenido» must have exactly 1 value for «cantidad horas clase»."@en,
+                "Cada instancia de «Contenido» debe tener exactamente 1 valor para «cantidad horas clase»."@es,
+                "Cada instância de «Contenido» deve ter exatamente 1 valor para «cantidad horas clase»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:cantidadHorasClase ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:minInclusive 1 ;
+            sh:message "Each instance of «Contenido» must have exactly 1 value for «cantidad horas estudio personal»."@en,
+                "Cada instancia de «Contenido» debe tener exactamente 1 valor para «cantidad horas estudio personal»."@es,
+                "Cada instância de «Contenido» deve ter exatamente 1 valor para «cantidad horas estudio personal»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:cantidadHorasEstudioPersonal ] ;
+    sh:targetClass idtc:Contenido .
+
+idtcsh:ProgramaShape a sh:NodeShape ;
+    rdfs:label "Programme rules"@en,
+        "Reglas para Programa"@es,
+        "Regras para Programa"@pt ;
+    sh:or ( [ sh:property [ sh:hasValue false ;
+                        sh:path idtc:cupo ] ] [ sh:and ( [ sh:property [ sh:hasValue true ;
+                                    sh:path idtc:cupo ] ] [ sh:property [ sh:maxCount 1 ;
+                                    sh:minCount 1 ;
+                                    sh:minInclusive 1 ;
+                                    sh:path idtc:cantidadCupo ] ] ) ] ) ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Enter the enrollment capacity when enrolment is limited."@en,
+                "Indicá la cantidad de cupos cuando el programa tenga cupo limitado."@es,
+                "Indique a quantidade de vagas quando o programa possuir vagas limitadas."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this ?path
+                WHERE {
+                    $this idtc:cupo true .
+                    BIND(idtc:cantidadCupo AS ?path)
+                    FILTER NOT EXISTS {
+                        $this idtc:cantidadCupo ?quantity .
+                        FILTER(?quantity >= 1)
+                    }
+                }
+                """ ] ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Enter a programme name."@en,
+                "Ingresá un nombre para el programa."@es,
+                "Insira um nome para o programa."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:nombre ],
+        [ sh:class idtc:MarcoPedagogico ;
+            sh:maxCount 1 ;
+            sh:message "Complete the pedagogical design and choose a framework."@en,
+                "Completá el diseño pedagógico y elegí un marco."@es,
+                "Complete o projeto pedagógico e escolha um modelo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:programaTieneMarcoPedagogico ],
+        [ sh:class idtc:Contenido ;
+            sh:message "Add at least one content item."@en,
+                "Agregá al menos un contenido."@es,
+                "Adicione pelo menos um conteúdo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:programaTieneContenido ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:message "Enter a credit value greater than zero."@en,
+                "Ingresá una cantidad de créditos mayor que cero."@es,
+                "Insira uma quantidade de créditos maior que zero."@pt ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path idtc:tieneCreditos ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:message "Enter a total number of programme hours greater than zero."@en,
+                "Ingresá una cantidad total de horas del programa mayor que cero."@es,
+                "Insira uma carga horária total do programa maior que zero."@pt ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path idtc:cantidadHorasTotal ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:message "Indicate whether the programme has an enrollment limit."@en,
+                "Indicá si el programa tiene cupo."@es,
+                "Indique se o programa possui limite de vagas."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:cupo ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:maxCount 1 ;
+            sh:message "The enrollment limit must be a non-negative integer."@en,
+                "La cantidad de cupos debe ser un entero no negativo."@es,
+                "A quantidade de vagas deve ser um número inteiro não negativo."@pt ;
+            sh:path idtc:cantidadCupo ],
+        [ sh:class idtc:AreaDeConocimiento ;
+            sh:maxCount 1 ;
+            sh:message "Complete the knowledge area."@en,
+                "Completá el área de conocimiento."@es,
+                "Preencha a área de conhecimento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:tieneAreaDeConocimiento ],
+        [ sh:class idtc:Carrera ;
+            sh:message "Associate at least one degree programme."@en,
+                "Asociá al menos una carrera universitaria."@es,
+                "Associe pelo menos um curso de graduação."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:seAsociaACarrera ],
+        [ sh:class idtc:Modalidad ;
+            sh:maxCount 1 ;
+            sh:message "Choose the teaching modality."@en,
+                "Seleccioná la modalidad de enseñanza."@es,
+                "Selecione a modalidade de ensino."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:conModalidadEnseñanza ],
+        [ sh:class idtc:FormaAprobacion ;
+            sh:maxCount 1 ;
+            sh:message "Define the approval method."@en,
+                "Definí la forma de aprobación."@es,
+                "Defina a forma de aprovação."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:conFormaAprobacion ],
+        [ sh:class idtc:Objetivo ;
+            sh:maxCount 1 ;
+            sh:message "Complete the learning objective."@en,
+                "Completá el objetivo formativo."@es,
+                "Preencha o objetivo formativo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:programaTieneObjetivo ],
+        [ sh:class idtc:Recurso ;
+            sh:path idtc:programaTieneRecurso ] ;
+    sh:targetClass idtc:Programa .
+
+idtcsh:DesarrolloShape a sh:NodeShape ;
+    rdfs:label "Development rules"@en,
+        "Reglas para Desarrollo"@es,
+        "Regras para Desarrollo"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:nombre ],
+        [ sh:class idtc:Planificacion ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:desarrollaPlanificacion ],
+        [ sh:class idtc:RevisionPlanificacion ;
+            sh:maxCount 1 ;
+            sh:message "The initial revision is only used when the development started from an existing revision."@en,
+                "La revisión inicial solo se informa cuando el desarrollo comenzó desde una revisión existente."@es,
+                "A revisão inicial só é informada quando o desenvolvimento teve início a partir de uma revisão existente."@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:revisionPlanificacionInicial ],
+        [ sh:class idtc:RevisionPlanificacion ;
+            sh:maxCount 1 ;
+            sh:message "The current revision may be absent while the development uses the original planning directly."@en,
+                "La revisión utilizada puede estar ausente mientras el desarrollo usa directamente la planificación original."@es,
+                "A revisão utilizada pode estar ausente enquanto o desenvolvimento utiliza diretamente o planejamento original."@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:usaRevisionPlanificacion ] ;
+    sh:targetClass idtc:Desarrollo .
+
+idtcsh:EspacioFisicoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Espacio físico"@es,
+               "Regras para Espacio físico"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Espacio físico» must have exactly 1 value for «nombre»."@en,
+                "Cada instancia de «Espacio físico» debe tener exactamente 1 valor para «nombre»."@es,
+                "Cada instância de «Espacio físico» deve ter exatamente 1 valor para «nombre»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Espacio físico» must have exactly 1 value for «capacidad»."@en,
+                "Cada instancia de «Espacio físico» debe tener exactamente 1 valor para «capacidad»."@es,
+                "Cada instância de «Espacio físico» deve ter exatamente 1 valor para «capacidad»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:capacidad ] ;
+    sh:targetClass idtc:EspacioFisico .
+
+idtcsh:EvaluacionShape a sh:NodeShape ;
+    rdfs:label "Reglas para Evaluación"@es,
+               "Regras para Evaluación"@pt ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Each assessment must have exactly one name."@en,
+                "Cada evaluación debe tener exactamente un nombre."@es,
+                "Cada evaluación deve ter exatamente un nombre."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:nombreEvaluacion ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Each assessment must have exactly one description."@en,
+                "Cada evaluación debe tener exactamente una descripción."@es,
+                "Cada evaluación deve ter exatamente una descripción."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:descripcionEvaluacion ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:minInclusive 1 ;
+            sh:message "The maximum score must be a positive integer."@en,
+                "El puntaje máximo debe ser un entero positivo."@es,
+                "A pontuação máxima deve ser um número inteiro positivo."@pt ;
+            sh:path idtc:puntajeMaximo ],
+        [ sh:class idtc:UsoDeHerramienta ;
+            sh:path idtc:tieneUsoDeHerramienta ] ;
+    sh:targetClass idtc:Evaluacion .
+
+idtcsh:FormaAprobacionShape a sh:NodeShape ;
+    rdfs:label "Reglas para Forma de aprobación"@es,
+               "Regras para Forma de aprobación"@pt ;
+    sh:message "Each instance of «Approval method» must define a valid approval combination."@en,
+        "Cada instancia de «Forma de aprobación» debe definir una combinación de aprobación válida."@es,
+        "Cada instância de «Forma de aprobación» deve definir uma combinação de aprovação válida."@pt ;
+    sh:or ( [ sh:and ( [ sh:message "Each instance of «Forma de aprobación» must include Libre, Regulated, or Both for «modalidad examen»."@en,
+                                "Cada instancia de «Forma de aprobación» debe indicar Libre, Reglamentado o Ambos en «modalidad examen»."@es,
+                                "Cada instância de «Forma de aprobación» deve indicar Livre, Regulamentado ou Ambos em «modalidad examen»."@pt ;
+                            sh:or ( [ sh:property [ sh:hasValue "Libre" ;
+                                                sh:message "Each instance of «Forma de aprobación» must include the value «Libre» for «modalidad examen»."@en,
+                                                    "Cada instancia de «Forma de aprobación» debe incluir el valor «Libre» en «modalidad examen»."@es,
+                                                    "Cada instância de «Forma de aprobación» deve incluir o valor «Libre» em «modalidad examen»."@pt ;
+                                                sh:path idtc:modalidadExamen ] ] [ sh:property [ sh:hasValue "Reglamentado" ;
+                                                sh:message "Each instance of «Forma de aprobación» must include the value «Reglamentado» for «modalidad examen»."@en,
+                                                    "Cada instancia de «Forma de aprobación» debe incluir el valor «Reglamentado» en «modalidad examen»."@es,
+                                                    "Cada instância de «Forma de aprobación» deve incluir o valor «Reglamentado» em «modalidad examen»."@pt ;
+                                                sh:path idtc:modalidadExamen ] ] [ sh:property [ sh:hasValue "Ambos" ;
+                                                sh:message "Each instance of «Forma de aprobación» must include the value «Ambos» for «modalidad examen»."@en,
+                                                    "Cada instancia de «Forma de aprobación» debe incluir el valor «Ambos» en «modalidad examen»."@es,
+                                                    "Cada instância de «Forma de aprobación» deve incluir o valor «Ambos» em «modalidad examen»."@pt ;
+                                                sh:path idtc:modalidadExamen ] ] ) ] [ sh:property [ sh:hasValue true ;
+                                    sh:message "Each instance of «Forma de aprobación» must include the value true for «requiere examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» debe incluir el valor verdadero en «requiere examen»."@es,
+                                        "Cada instância de «Forma de aprobación» deve incluir o valor verdadero em «requiere examen»."@pt ;
+                                    sh:path idtc:requiereExamen ] ] [ sh:property [ sh:maxCount 1 ;
+                                    sh:message "Each instance of «Forma de aprobación» must have exactly 1 value for «modalidad examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» debe tener exactamente 1 valor para «modalidad examen»."@es,
+                                        "Cada instância de «Forma de aprobación» deve ter exatamente 1 valor para «modalidad examen»."@pt ;
+                                    sh:minCount 1 ;
+                                    sh:path idtc:modalidadExamen ] ] [ sh:property [ sh:maxCount 0 ;
+                                    sh:message "Each instance of «Forma de aprobación» must not have values for «tipo aprobación sin examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» no puede tener valores para «tipo aprobación sin examen»."@es,
+                                        "Cada instância de «Forma de aprobación» não pode ter valores para «tipo aprobación sin examen»."@pt ;
+                                    sh:path idtc:tipoAprobacionSinExamen ] ] ) ;
+                sh:message "Each instance of «Forma de aprobación» must satisfy all indicated conditions. Review each property's detailed messages."@en,
+                    "Cada instancia de «Forma de aprobación» debe cumplir simultáneamente todas las condiciones indicadas. Revise los mensajes detallados de cada propiedad."@es,
+                    "Cada instância de «Forma de aprobación» deve atender simultaneamente a todas as condições indicadas. Verifique as mensagens detalhadas de cada propriedade."@pt ] [ sh:and ( [ sh:property [ sh:hasValue false ;
+                                    sh:message "Each instance of «Forma de aprobación» must include the value false for «requiere examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» debe incluir el valor falso en «requiere examen»."@es,
+                                        "Cada instância de «Forma de aprobación» deve incluir o valor falso em «requiere examen»."@pt ;
+                                    sh:path idtc:requiereExamen ] ] [ sh:property [ sh:maxCount 0 ;
+                                    sh:message "Each instance of «Forma de aprobación» must not have values for «modalidad examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» no puede tener valores para «modalidad examen»."@es,
+                                        "Cada instância de «Forma de aprobación» não pode ter valores para «modalidad examen»."@pt ;
+                                    sh:path idtc:modalidadExamen ] ] [ sh:property [ sh:maxCount 1 ;
+                                    sh:message "Each instance of «Forma de aprobación» must have exactly 1 value for «tipo aprobación sin examen»."@en,
+                                        "Cada instancia de «Forma de aprobación» debe tener exactamente 1 valor para «tipo aprobación sin examen»."@es,
+                                        "Cada instância de «Forma de aprobación» deve ter exatamente 1 valor para «tipo aprobación sin examen»."@pt ;
+                                    sh:minCount 1 ;
+                                    sh:path idtc:tipoAprobacionSinExamen ] ] ) ;
+                sh:message "Each instance of «Forma de aprobación» must satisfy all indicated conditions. Review each property's detailed messages."@en,
+                    "Cada instancia de «Forma de aprobación» debe cumplir simultáneamente todas las condiciones indicadas. Revise los mensajes detallados de cada propiedad."@es,
+                    "Cada instância de «Forma de aprobación» deve atender simultaneamente a todas as condições indicadas. Verifique as mensagens detalhadas de cada propriedade."@pt ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Forma de aprobación» must have exactly 1 value for «requiere examen»."@en,
+                "Cada instancia de «Forma de aprobación» debe tener exactamente 1 valor para «requiere examen»."@es,
+                "Cada instância de «Forma de aprobación» deve ter exatamente 1 valor para «requiere examen»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:requiereExamen ],
+        [ sh:in ( "Libre" "Reglamentado" "Ambos" ) ;
+            sh:maxCount 1 ;
+            sh:message "Choose one exam mode: Free, Regulated, or Both."@en,
+                "Elegí una única modalidad de examen: Libre, Reglamentado o Ambos."@es,
+                "Escolha uma única modalidade de exame: Livre, Regulamentado ou Ambos."@pt ;
+            sh:path idtc:modalidadExamen ],
+        [ sh:in [ rdf:first "Promedio" ; rdf:rest [ rdf:first "TrabajoFinal" ; rdf:rest idtcsh:AprobacionEntregas ] ] ;
+            sh:maxCount 1 ;
+            sh:message "Select a valid approval method without an exam."@en,
+                "Seleccioná una forma de aprobación sin examen válida."@es,
+                "Selecione uma forma válida de aprovação sem exame."@pt ;
+            sh:path idtc:tipoAprobacionSinExamen ] ;
+    sh:targetClass idtc:FormaAprobacion .
+
+idtcsh:IntegranteEquipoDocenteShape a sh:NodeShape ;
+    rdfs:label "Reglas para Integrante del equipo docente"@es,
+               "Regras para Integrante del equipo docente"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Integrante del equipo docente» must have exactly 1 value for «nombre»."@en,
+                "Cada instancia de «Integrante del equipo docente» debe tener exactamente 1 valor para «nombre»."@es,
+                "Cada instância de «Integrante del equipo docente» deve ter exatamente 1 valor para «nombre»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:minInclusive 1 ;
+            sh:message "Each instance of «Integrante del equipo docente» must have exactly 1 value for «grado», which must be a positive integer."@en,
+                "Cada instancia de «Integrante del equipo docente» debe tener exactamente 1 valor para «grado», que debe ser un entero positivo."@es,
+                "Cada instância de «Integrante del equipo docente» deve ter exatamente 1 valor para «grado», que deve ser um número inteiro positivo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:grado ] ;
+    sh:targetClass idtc:IntegranteEquipoDocente .
+
+idtcsh:MarcoPedagogicoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Marco pedagógico"@es,
+               "Regras para Marco pedagógico"@pt ;
+    sh:property [ sh:message "Each pedagogical framework must specify at least one value for centralidad de."@en,
+                "Cada marco pedagógico debe indicar al menos un valor para centralidad de."@es,
+                "Cada modelo pedagógico deve indicar pelo menos um valor para centralidade de."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:centralidadDe ],
+        [ sh:message "Each pedagogical framework must specify at least one value for centralidad estudiante."@en,
+                "Cada marco pedagógico debe indicar al menos un valor para centralidad estudiante."@es,
+                "Cada modelo pedagógico deve indicar pelo menos um valor para centralidade do estudante."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:centralidadEstudiante ],
+        [ sh:message "Each pedagogical framework must specify at least one value for interacción social."@en,
+                "Cada marco pedagógico debe indicar al menos un valor para interacción social."@es,
+                "Cada modelo pedagógico deve indicar pelo menos um valor para interação social."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:interaccionSocial ],
+        [ sh:message "Each pedagogical framework must specify at least one teaching role."@en,
+                "Cada marco pedagógico debe indicar al menos un rol docente."@es,
+                "Cada modelo pedagógico deve indicar pelo menos um papel docente."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:rolDocente ; sh:in idtcsh:RolCatalizador ],
+        [ sh:message "Each pedagogical framework must specify at least one value for tecnología digital."@en,
+                "Cada marco pedagógico debe indicar al menos un valor para tecnología digital."@es,
+                "Cada modelo pedagógico deve indicar pelo menos um valor para tecnologia digital."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:tecnologiaDigital ],
+        [ sh:maxCount 1 ;
+            sh:message "Each pedagogical framework must have exactly one modification date."@en,
+                "Cada marco pedagógico debe tener exactamente una fecha de modificación."@es,
+                "Cada marco pedagógico deve ter exatamente una fecha de modificación."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaModificacion ] ;
+    sh:targetClass idtc:MarcoPedagogico .
+
+idtcsh:ModuloHibridoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Módulo híbrido"@es,
+               "Regras para Módulo híbrido"@pt ;
+    sh:property [ sh:message "At least one value must be provided for «digital platform»."@en,
+                "Debe indicarse al menos un valor para «plataforma digital»."@es,
+                "Deve ser indicado pelo menos um valor para «plataforma digital»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:utilizaPlataformaDigital ],
+        [ sh:message "At least one value must be provided for «physical space»."@en,
+                "Debe indicarse al menos un valor para «espacio físico»."@es,
+                "Deve ser indicado pelo menos um valor para «espacio físico»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:utilizaEspacioFisico ] ;
+    sh:targetClass idtc:ModuloHibrido .
+
+idtcsh:ModuloOnlineShape a sh:NodeShape ;
+    rdfs:label "Reglas para Módulo en línea"@es,
+               "Regras para Módulo en línea"@pt ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "Each instance of «Módulo en línea» must not have values for «utiliza espacio físico»."@en,
+                "Cada instancia de «Módulo en línea» no puede tener valores para «utiliza espacio físico»."@es,
+                "Cada instância de «Módulo en línea» não pode ter valores para «utiliza espacio físico»."@pt ;
+            sh:path idtc:utilizaEspacioFisico ],
+        [ sh:message "At least one value must be provided for «digital platform»."@en,
+                "Debe indicarse al menos un valor para «plataforma digital»."@es,
+                "Deve ser indicado pelo menos um valor para «plataforma digital»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:utilizaPlataformaDigital ] ;
+    sh:targetClass idtc:ModuloOnline .
+
+idtcsh:ModuloPresencialShape a sh:NodeShape ;
+    rdfs:label "Reglas para Módulo presencial"@es,
+               "Regras para Módulo presencial"@pt ;
+    sh:property [ sh:message "At least one value must be provided for «physical space»."@en,
+                "Debe indicarse al menos un valor para «espacio físico»."@es,
+                "Deve ser indicado pelo menos um valor para «espacio físico»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:utilizaEspacioFisico ] ;
+    sh:targetClass idtc:ModuloPresencial .
+
+idtcsh:ModuloShape a sh:NodeShape ;
+    rdfs:label "Reglas para Módulo"@es,
+               "Regras para Módulo"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Exactly one value must be provided for «module modality»."@en,
+                "Debe indicarse exactamente un valor para «modalidad del módulo»."@es,
+                "Deve ser indicado exatamente um valor para «modalidad del módulo»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:conModalidadModulo ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "Each instance of «Módulo» must have exactly 1 value for «fecha inicio»."@en,
+                "Cada instancia de «Módulo» debe tener exactamente 1 valor para «fecha inicio»."@es,
+                "Cada instância de «Módulo» deve ter exatamente 1 valor para «fecha inicio»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaInicio ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Módulo» must have exactly 1 value for «nombre»."@en,
+                "Cada instancia de «Módulo» debe tener exactamente 1 valor para «nombre»."@es,
+                "Cada instância de «Módulo» deve ter exatamente 1 valor para «nombre»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "Each instance of «Módulo» must have exactly 1 value for «fecha fin»."@en,
+                "Cada instancia de «Módulo» debe tener exactamente 1 valor para «fecha fin»."@es,
+                "Cada instância de «Módulo» deve ter exatamente 1 valor para «fecha fin»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaFin ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The module start date must not be later than its end date."@en,
+                "La fecha de inicio del módulo no puede ser posterior a su fecha de fin."@es,
+                "A data de início do módulo não pode ser posterior à sua data de término."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this
+                WHERE {
+                    $this idtc:fechaInicio ?start ; idtc:fechaFin ?end .
+                    FILTER (?start > ?end)
+                }
+            """ ] ;
+    sh:targetClass idtc:Modulo .
+
+idtcsh:ObjetivoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Objetivo"@es,
+               "Regras para Objetivo"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Objetivo» must have exactly 1 value for «fecha modificación»."@en,
+                "Cada instancia de «Objetivo» debe tener exactamente 1 valor para «fecha modificación»."@es,
+                "Cada instância de «Objetivo» deve ter exatamente 1 valor para «fecha modificación»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaModificacion ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Objetivo» must have exactly 1 value for «descripción»."@en,
+                "Cada instancia de «Objetivo» debe tener exactamente 1 valor para «descripción»."@es,
+                "Cada instância de «Objetivo» deve ter exatamente 1 valor para «descripción»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:descripcion ] ;
+    sh:targetClass idtc:Objetivo .
+
+idtcsh:PlanificacionShape a sh:NodeShape ;
+    rdfs:label "Planning rules"@en,
+        "Reglas para Planificación"@es,
+        "Regras para Planificación"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Enter a name for the planning."@en,
+                "Ingresá un nombre para reconocer la planificación."@es,
+                "Insira um nome para identificar o planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:nombre ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:maxCount 1 ;
+            sh:message "Enter the academic year."@en,
+                "Indicá el año académico."@es,
+                "Indique o ano acadêmico."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:anio ],
+        [ sh:in ( "PrimerSemestre" "SegundoSemestre" "Anual" "EducacionPermanente" "Otro" ) ;
+            sh:maxCount 1 ;
+            sh:message "Enter the academic period."@en,
+                "Indicá el período académico."@es,
+                "Indique o período acadêmico."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:periodo ],
+        [ sh:class idtc:Programa ;
+            sh:maxCount 1 ;
+            sh:message "The planning must preserve its source programme."@en,
+                "La planificación debe conservar el programa de origen."@es,
+                "O planejamento deve preservar o programa de origem."@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:planificaPrograma ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "Enter the planning start date."@en,
+                "Indicá la fecha de inicio de la planificación."@es,
+                "Indique a data de início do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaInicio ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "Enter the planning end date."@en,
+                "Indicá la fecha de fin de la planificación."@es,
+                "Indique a data de término do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaFin ],
+        [ sh:class idtc:Modalidad ;
+            sh:maxCount 1 ;
+            sh:message "Choose the planning modality."@en,
+                "Seleccioná la modalidad de la planificación."@es,
+                "Selecione a modalidade do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:conModalidadPlanificacion ],
+        [ sh:class idtc:Objetivo ;
+            sh:maxCount 1 ;
+            sh:message "Complete the planning objectives."@en,
+                "Completá los objetivos de la planificación."@es,
+                "Preencha os objetivos do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:planificacionTieneObjetivo ],
+        [ sh:class idtc:MarcoPedagogico ;
+            sh:maxCount 1 ;
+            sh:message "Complete the planning pedagogical framework."@en,
+                "Completá el marco pedagógico de la planificación."@es,
+                "Preencha o modelo pedagógico do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:planificacionTieneMarcoPedagogico ],
+        [ sh:class idtc:Contenido ;
+            sh:message "The planning must include at least one content item."@en,
+                "La planificación debe incluir al menos un contenido."@es,
+                "O planejamento deve incluir pelo menos um conteúdo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:planificacionTieneContenido ],
+        [ sh:class idtc:Recurso ;
+            sh:path idtc:planificacionTieneRecurso ],
+        [ sh:class idtc:RevisionPlanificacion ;
+            sh:message "Every value of revisions must be a planning revision."@en,
+                "Toda revisión asociada debe ser una Revisión de planificación."@es,
+                "Toda revisão associada deve ser uma Revisão de planejamento."@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:tieneRevision ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The planning start date must not be later than its end date."@en,
+                "La fecha de inicio de la planificación no puede ser posterior a su fecha de fin."@es,
+                "A data de início do planejamento não pode ser posterior à sua data de término."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this
+                WHERE {
+                    $this idtc:fechaInicio ?start ; idtc:fechaFin ?end .
+                    FILTER (?start > ?end)
+                }
+            """ ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Every module must be scheduled within the planning period."@en,
+                "Las fechas de cada módulo deben estar comprendidas dentro del período de la planificación."@es,
+                "As datas de cada módulo devem estar compreendidas dentro do período do planejamento."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this ?value
+                WHERE {
+                    $this idtc:fechaInicio ?planningStart ;
+                        idtc:fechaFin ?planningEnd ;
+                        idtc:contieneModulo ?value .
+                    ?value idtc:fechaInicio ?moduleStart ; idtc:fechaFin ?moduleEnd .
+                    FILTER (?moduleStart < ?planningStart || ?moduleEnd > ?planningEnd)
+                }
+            """ ] ;
+    sh:targetClass idtc:Planificacion .
+
+idtcsh:PrestamoEstudiantesShape a sh:NodeShape ;
+    rdfs:label "Reglas para Préstamo a estudiantes"@es,
+               "Regras para Préstamo a estudiantes"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Exactly one value must be provided for «loaned equipment»."@en,
+                "Debe indicarse exactamente un valor para «equipamiento prestado»."@es,
+                "Deve ser indicado exatamente um valor para «equipamiento prestado»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:prestaEquipamiento ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Préstamo a estudiantes» must have exactly 1 value for «cantidad»."@en,
+                "Cada instancia de «Préstamo a estudiantes» debe tener exactamente 1 valor para «cantidad»."@es,
+                "Cada instância de «Préstamo a estudiantes» deve ter exatamente 1 valor para «cantidad»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:cantidad ] ;
+    sh:targetClass idtc:PrestamoEstudiantes .
+
+idtcsh:RecursoShape a sh:NodeShape ;
+    rdfs:label "Reglas para Recurso"@es,
+               "Regras para Recurso"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each resource may have at most one primary link."@en,
+                "Cada recurso puede tener como máximo un enlace principal."@es,
+                "Cada recurso pode ter no máximo um link principal."@pt ;
+            sh:path idtc:tieneEnlace ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Recurso» must have exactly 1 value for «nombre»."@en,
+                "Cada instancia de «Recurso» debe tener exactamente 1 valor para «nombre»."@es,
+                "Cada instância de «Recurso» deve ter exatamente 1 valor para «nombre»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:nombre ],
+        [ sh:message "Select at least one related content item for this resource."@en,
+                "Seleccioná al menos un contenido relacionado para este recurso."@es,
+                "Selecione pelo menos um conteúdo relacionado para este recurso."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:seAsocia ] ;
+    sh:targetClass idtc:Recurso .
+
+idtcsh:RegistroBitacoraShape a sh:NodeShape ;
+    rdfs:label "Reglas para Registro de bitácora"@es,
+               "Regras para Registro de bitácora"@pt ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Each logbook entry may have at most one author email."@en,
+                "Cada registro de bitácora puede tener como máximo un correo de autor."@es,
+                "Cada registro do diário de bordo pode ter no máximo um e-mail de autor."@pt ;
+            sh:path idtc:correoAutor ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Registro de bitácora» must have exactly 1 value for «descripción»."@en,
+                "Cada instancia de «Registro de bitácora» debe tener exactamente 1 valor para «descripción»."@es,
+                "Cada instância de «Registro de bitácora» deve ter exatamente 1 valor para «descripción»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:descripcion ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Registro de bitácora» must have exactly 1 value for «fecha modificación»."@en,
+                "Cada instancia de «Registro de bitácora» debe tener exactamente 1 valor para «fecha modificación»."@es,
+                "Cada instância de «Registro de bitácora» deve ter exatamente 1 valor para «fecha modificación»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaModificacion ] ;
+    sh:targetClass idtc:RegistroBitacora .
+
+idtcsh:RevisionPlanificacionShape a sh:NodeShape ;
+    rdfs:label "Planning revision rules"@en,
+        "Reglas para Revisión de planificación"@es,
+        "Regras para Revisión de planificación"@pt ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path idtc:nombreRevision ],
+        [ sh:class idtc:Planificacion ;
+            sh:maxCount 1 ;
+            sh:message "The revision must preserve its planning."@en,
+                "La revisión debe conservar su planificación."@es,
+                "A revisão deve preservar seu planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:perteneceAPlanificacion ],
+        [ sh:class idtc:Desarrollo ;
+            sh:maxCount 1 ;
+            sh:message "The revision must preserve the development that originated it."@en,
+                "La revisión debe conservar el desarrollo que la originó."@es,
+                "A revisão deve preservar o desenvolvimento que a originou."@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:originadaPorDesarrollo ],
+        [ sh:class idtc:RevisionPlanificacion ;
+            sh:maxCount 1 ;
+            sh:message "A revision may derive from at most one previous revision."@en,
+                "Una revisión puede derivar como máximo de una revisión anterior."@es,
+                "Uma revisão pode derivar no máximo de uma revisão anterior."@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:path idtc:derivaDeRevision ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:message "The revision must have a positive number."@en,
+                "La revisión debe tener un número positivo."@es,
+                "A revisão deve ter um número positivo."@pt ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path idtc:numeroRevision ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "The revision must preserve its revision date."@en,
+                "La revisión debe conservar su fecha de revisión."@es,
+                "A revisão deve preservar sua data de revisão."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaRevision ],
+        [ sh:maxCount 1 ;
+            sh:message "The revision must preserve who created it."@en,
+                "La revisión debe conservar quién la creó."@es,
+                "A revisão deve preservar quem a criou."@pt ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path idtc:autorRevision ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "The revision must preserve the planned start date."@en,
+                "La revisión debe conservar la fecha de inicio planificada."@es,
+                "A revisão deve preservar a data de início planejada."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaInicio ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "The revision must preserve the planned end date."@en,
+                "La revisión debe conservar la fecha de fin planificada."@es,
+                "A revisão deve preservar a data de término planejada."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaFin ],
+        [ sh:class idtc:Modalidad ;
+            sh:maxCount 1 ;
+            sh:message "Choose the planning modality."@en,
+                "Seleccioná la modalidad de la planificación."@es,
+                "Selecione a modalidade do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:conModalidadPlanificacion ],
+        [ sh:class idtc:Objetivo ;
+            sh:maxCount 1 ;
+            sh:message "Review the planning objectives."@en,
+                "Revisá los objetivos de la planificación."@es,
+                "Revise os objetivos do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:revisionTieneObjetivo ],
+        [ sh:class idtc:MarcoPedagogico ;
+            sh:maxCount 1 ;
+            sh:message "Review the planning pedagogical framework."@en,
+                "Revisá el marco pedagógico de la planificación."@es,
+                "Revise o modelo pedagógico do planejamento."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:revisionTieneMarcoPedagogico ],
+        [ sh:class idtc:Contenido ;
+            sh:message "The planning revision must include at least one content item."@en,
+                "La revisión de planificación debe incluir al menos un contenido."@es,
+                "A revisão de planejamento deve incluir pelo menos um conteúdo."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:revisionTieneContenido ],
+        [ sh:class idtc:Recurso ;
+            sh:path idtc:revisionTieneRecurso ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The revision start date must not be later than its end date."@en,
+                "La fecha de inicio de la revisión no puede ser posterior a su fecha de fin."@es,
+                "A data de início da revisão não pode ser posterior à sua data de término."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this
+                WHERE {
+                    $this idtc:fechaInicio ?start ; idtc:fechaFin ?end .
+                    FILTER (?start > ?end)
+                }
+            """ ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Every module must be scheduled within the revision period."@en,
+                "Las fechas de cada módulo deben estar comprendidas dentro del período de la revisión."@es,
+                "As datas de cada módulo devem estar compreendidas dentro do período da revisão."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this ?value
+                WHERE {
+                    $this idtc:fechaInicio ?planningStart ;
+                        idtc:fechaFin ?planningEnd ;
+                        idtc:contieneModulo ?value .
+                    ?value idtc:fechaInicio ?moduleStart ; idtc:fechaFin ?moduleEnd .
+                    FILTER (?moduleStart < ?planningStart || ?moduleEnd > ?planningEnd)
+                }
+            """ ] ;
+    sh:targetClass idtc:RevisionPlanificacion .
+
+idtcsh:UnidadActividadShape a sh:NodeShape ;
+    rdfs:label "Reglas para Unidad de actividad"@es,
+               "Regras para Unidad de actividad"@pt ;
+    sh:property [ sh:message "At least one value must be provided for «resource»."@en,
+                "Debe indicarse al menos un valor para «recurso»."@es,
+                "Deve ser indicado pelo menos um valor para «recurso»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:usaRecurso ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Unidad de actividad» must have exactly 1 value for «horas de unidad»."@en,
+                "Cada instancia de «Unidad de actividad» debe tener exactamente 1 valor para «horas de unidad»."@es,
+                "Cada instância de «Unidad de actividad» deve ter exatamente 1 valor para «horas de unidad»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:horasDeUnidad ],
+        [ sh:maxCount 1 ;
+            sh:message "At most 1 value is allowed for «pedagogical characterization»."@en,
+                "Se permite como máximo 1 valor para «caracterización pedagógica»."@es,
+                "É permitido no máximo 1 valor para «caracterización pedagógica»."@pt ;
+            sh:path idtc:tieneCaracterizacionPedagogica ] ;
+    sh:targetClass idtc:UnidadActividad .
+
+idtcsh:UnidadEvaluacionShape a sh:NodeShape ;
+    rdfs:label "Reglas para Unidad de evaluación"@es,
+               "Regras para Unidad de evaluación"@pt ;
+    sh:property [ sh:message "At least one value must be provided for «assessment»."@en,
+                "Debe indicarse al menos un valor para «evaluación»."@es,
+                "Deve ser indicado pelo menos um valor para «evaluación»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:tieneEvaluacion ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:message "Each instance of «Unidad de evaluación» must have exactly 1 value for «fecha inicio»."@en,
+                "Cada instancia de «Unidad de evaluación» debe tener exactamente 1 valor para «fecha inicio»."@es,
+                "Cada instância de «Unidad de evaluación» deve ter exatamente 1 valor para «fecha inicio»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaInicioEvaluacion ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:message "Each instance of «Unidad de evaluación» must have exactly 1 value for «fecha fin»."@en,
+                "Cada instancia de «Unidad de evaluación» debe tener exactamente 1 valor para «fecha fin»."@es,
+                "Cada instância de «Unidad de evaluación» deve ter exatamente 1 valor para «fecha fin»."@pt ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path idtc:fechaFinEvaluacion ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The assessment start date must not be later than its end date."@en,
+                "La fecha de inicio de la evaluación no puede ser posterior a su fecha de fin."@es,
+                "A data de início da avaliação não pode ser posterior à sua data de término."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this
+                WHERE {
+                    $this idtc:fechaInicioEvaluacion ?start ;
+                        idtc:fechaFinEvaluacion ?end .
+                    FILTER (?start > ?end)
+                }
+            """ ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "The assessment dates must be within the containing module period."@en,
+                "Las fechas de la evaluación deben estar comprendidas dentro del período del módulo."@es,
+                "As datas da avaliação devem estar compreendidas dentro do período do módulo."@pt ;
+            sh:select """
+                PREFIX idtc: <urn:idtc:ontology:curso-dictado#>
+                SELECT $this
+                WHERE {
+                    ?module idtc:tieneUnidad $this ;
+                        idtc:fechaInicio ?moduleStart ;
+                        idtc:fechaFin ?moduleEnd .
+                    $this idtc:fechaInicioEvaluacion ?assessmentStart ;
+                        idtc:fechaFinEvaluacion ?assessmentEnd .
+                    FILTER (?assessmentStart < ?moduleStart || ?assessmentEnd > ?moduleEnd)
+                }
+            """ ] ;
+    sh:targetClass idtc:UnidadEvaluacion .
+
+idtcsh:UnidadShape a sh:NodeShape ;
+    rdfs:label "Reglas para Unidad"@es,
+               "Regras para Unidad"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Unidad» must have exactly 1 value for «descripción»."@en,
+                "Cada instancia de «Unidad» debe tener exactamente 1 valor para «descripción»."@es,
+                "Cada instância de «Unidad» deve ter exatamente 1 valor para «descripción»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:descripcion ] ;
+    sh:targetClass idtc:Unidad .
+
+idtcsh:UnidadTemaCompetenciaShape a sh:NodeShape ;
+    rdfs:label "Reglas para Unidad de tema o competencia"@es,
+               "Regras para Unidad de tema o competencia"@pt ;
+    sh:property [ sh:message "At least one value must be provided for «resource»."@en,
+                "Debe indicarse al menos un valor para «recurso»."@es,
+                "Deve ser indicado pelo menos um valor para «recurso»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:usaRecurso ],
+        [ sh:message "At least one value must be provided for «covered content»."@en,
+                "Debe indicarse al menos un valor para «contenido abordado»."@es,
+                "Deve ser indicado pelo menos um valor para «contenido abordado»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:abordaContenido ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Unidad de tema o competencia» must have exactly 1 value for «horas de unidad»."@en,
+                "Cada instancia de «Unidad de tema o competencia» debe tener exactamente 1 valor para «horas de unidad»."@es,
+                "Cada instância de «Unidad de tema o competencia» deve ter exatamente 1 valor para «horas de unidad»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:horasDeUnidad ] ;
+    sh:targetClass idtc:UnidadTemaCompetencia .
+
+idtcsh:UsoDeHerramientaShape a sh:NodeShape ;
+    rdfs:label "Reglas para Uso de herramienta"@es,
+               "Regras para Uso de herramienta"@pt ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Each instance of «Uso de herramienta» must have exactly 1 value for «soporte»."@en,
+                "Cada instancia de «Uso de herramienta» debe tener exactamente 1 valor para «soporte»."@es,
+                "Cada instância de «Uso de herramienta» deve ter exatamente 1 valor para «soporte»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:soporte ],
+        [ sh:maxCount 1 ;
+            sh:message "Exactly one value must be provided for «tool»."@en,
+                "Debe indicarse exactamente un valor para «herramienta»."@es,
+                "Deve ser indicado exatamente um valor para «herramienta»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:utilizaHerramienta ],
+        [ sh:maxCount 1 ;
+            sh:message "Each instance of «Uso de herramienta» must have exactly 1 value for «descripción»."@en,
+                "Cada instancia de «Uso de herramienta» debe tener exactamente 1 valor para «descripción»."@es,
+                "Cada instância de «Uso de herramienta» deve ter exatamente 1 valor para «descripción»."@pt ;
+            sh:minCount 1 ;
+            sh:path idtc:descripcionUsoHerramienta ] ;
+    sh:targetClass idtc:UsoDeHerramienta .
+
+idtcsh:AprobacionEntregas rdf:first "AcumulacionPuntosEntregas" ; rdf:rest rdf:nil ;
+    rdfs:label "Acumulación de puntos en entregas"@es ;
+    rdfs:label "Points accumulated across assignments"@en ;
+    rdfs:label "Acúmulo de pontos nas entregas"@pt .
+
+idtcsh:RolCatalizador rdf:first "Catalizador" ; rdf:rest idtcsh:RolFacilitador ;
+    rdfs:label "Catalizador"@es ;
+    rdfs:label "Catalyst"@en ;
+    rdfs:label "Catalisador"@pt ;
+    rdfs:comment "Activa y potencia procesos cognitivos, sociales y epistémicos, promoviendo nuevas formas de construir conocimiento y actuar."@es ;
+    rdfs:comment "Stimulates cognitive, social and epistemic processes and encourages new ways of building knowledge and acting."@en ;
+    rdfs:comment "Ativa e fortalece processos cognitivos, sociais e epistêmicos, promovendo novas formas de construir conhecimento e agir."@pt .
+
+idtcsh:RolFacilitador rdf:first "Facilitador" ; rdf:rest idtcsh:RolGaranteEtico ;
+    rdfs:label "Facilitador"@es ;
+    rdfs:label "Facilitator"@en ;
+    rdfs:label "Facilitador"@pt ;
+    rdfs:comment "Ayuda al grupo a identificar obstáculos y elegir estrategias para avanzar."@es ;
+    rdfs:comment "Helps the group identify obstacles and choose ways forward."@en ;
+    rdfs:comment "Ajuda o grupo a identificar obstáculos e escolher estratégias para avançar."@pt .
+
+idtcsh:RolGaranteEtico rdf:first "GaranteEtico" ; rdf:rest idtcsh:RolOrquestador ;
+    rdfs:label "Garante ético"@es ;
+    rdfs:label "Ethical steward"@en ;
+    rdfs:label "Guardião ético"@pt ;
+    rdfs:comment "Establece, fundamenta, negocia y revisa los criterios éticos que orientan las prácticas educativas."@es ;
+    rdfs:comment "Establishes, justifies, negotiates and reviews the ethical criteria that guide educational practice."@en ;
+    rdfs:comment "Estabelece, fundamenta, negocia e revisa critérios éticos que orientam as práticas educativas."@pt .
+
+idtcsh:RolOrquestador rdf:first "Orquestador" ; rdf:rest idtcsh:RolTransmisorConocimiento ;
+    rdfs:label "Orquestador"@es ;
+    rdfs:label "Orchestrator"@en ;
+    rdfs:label "Orquestrador"@pt ;
+    rdfs:comment "Coordina tiempos, grupos, actividades y recursos para que las experiencias de aprendizaje se articulen."@es ;
+    rdfs:comment "Coordinates timing, groups, activities and resources across learning experiences."@en ;
+    rdfs:comment "Coordena tempos, grupos, atividades e recursos para articular as experiências de aprendizagem."@pt .
+
+idtcsh:RolTransmisorConocimiento rdf:first "TransmisorConocimiento" ; rdf:rest idtcsh:RolTutor ;
+    rdfs:label "Transmisor de conocimiento"@es ;
+    rdfs:label "Knowledge transmitter"@en ;
+    rdfs:label "Transmissor de conhecimento"@pt ;
+    rdfs:comment "Selecciona, organiza, contextualiza y comunica saberes disciplinares, culturales y profesionales para que el estudiantado pueda comprenderlos y apropiarse de ellos."@es ;
+    rdfs:comment "Selects, organises, contextualises and communicates disciplinary, cultural and professional knowledge so students can understand and use it."@en ;
+    rdfs:comment "Seleciona, organiza, contextualiza e comunica saberes disciplinares, culturais e profissionais para que os estudantes possam compreendê-los e se apropriar deles."@pt .
+
+idtcsh:RolTutor rdf:first "Tutor" ; rdf:rest rdf:nil ;
+    rdfs:label "Tutor"@es ;
+    rdfs:label "Tutor"@en ;
+    rdfs:label "Tutor"@pt ;
+    rdfs:comment "Acompaña el progreso individual y ofrece retroalimentación para que cada estudiante pueda ajustar su trabajo."@es ;
+    rdfs:comment "Follows individual progress and gives feedback so each student can adjust their work."@en ;
+    rdfs:comment "Acompanha o progresso individual e oferece devolutivas para que cada estudante possa ajustar seu trabalho."@pt .
