@@ -4,8 +4,6 @@
 
 <h1 align="center">Intelligent Diseña Tu Curso (iDTC)</h1>
 
----
-
 **iDTC** es una aplicación web para equipos docentes universitarios. Permite preparar programas y planificaciones, registrar cambios durante el dictado y consultar información sobre el desarrollo de un curso.
 
 iDTC fue desarrollado como proyecto de grado de Ingeniería en Computación de la Facultad de Ingeniería de la Universidad de la República y toma como antecedente a [Diseña Tu Curso](https://github.com/disenatucurso/disenatucursodocente) (DTC).
